@@ -1,157 +1,120 @@
-🚀 FerTech - Soluciones Tecnológicas
-Sitio web corporativo para FerTech, una empresa líder en soluciones tecnológicas innovadoras con más de 30 años de experiencia en desarrollo frontend y optimización multiplataforma.
+# NsSec Academy
 
-🎨 Diseño y Estilo Visual
-El sitio adopta un tema oscuro tecnológico inspirado en referentes modernos como ClickIT Tech, con los siguientes elementos visuales:
+Plataforma web de formación y servicios tecnológicos construida con Laravel. Reúne cursos, publicaciones, gestión de usuarios y creadores, certificados, pagos y recursos para estudiantes.
 
-Paleta de colores
+La portada también incluye un tablero SOC demostrativo: su radar, métricas y eventos son simulados y no se conectan a redes ni ejecutan escaneos.
 
-Azules y cianes tecnológicos (#0ea5e9, #3b82f6, #6366f1)
+## Funcionalidades
 
-Fondos con gradientes oscuros (slate-900, slate-950)
+- Catálogo de cursos, inscripción, contenido por niveles y cuestionarios.
+- Paneles para estudiantes, creadores y administración.
+- Publicaciones y casos de éxito.
+- Certificados descargables con códigos QR.
+- Registro, inicio de sesión, verificación de correo y recuperación de contraseña.
+- Formularios de contacto y newsletter.
+- Integraciones opcionales como Google OAuth, Stripe y PayPal; requieren configuración propia.
 
-Acentos en cyan-400 y blue-500 para elementos interactivos
+## Tecnologías
 
-Efectos y estilos
+- PHP 8.2 o superior y Laravel 12.
+- Composer para dependencias PHP.
+- Node.js y npm para Vite, Tailwind CSS y recursos del frontend.
+- SQLite como conexión predeterminada de la configuración, con soporte también para MySQL, MariaDB, PostgreSQL y SQL Server.
 
-Glass morphism
+## Requisitos
 
-Gradientes tecnológicos
+- PHP 8.2+ con las extensiones requeridas por Laravel y las dependencias del proyecto.
+- Composer.
+- Node.js y npm.
+- Una base de datos configurada para el entorno local.
 
-Animaciones suaves y transiciones
+## Instalación local en Windows
 
-📄 Estructura del Sitio
-✅ Páginas principales
-app.blade.php – Layout base con navegación y footer
+Desde PowerShell, clona el repositorio y entra a su carpeta:
 
-home.blade.php – Página de inicio con hero, servicios y CTA
+```powershell
+git clone https://github.com/whaomi23/NsSec-Academy.git
+Set-Location .\NsSec-Academy
+```
 
-sobre-nosotros.blade.php – Historia, equipo y certificaciones
+Instala las dependencias y crea el archivo local de configuración:
 
-contacto.blade.php – Formulario, información y mapa de Google Maps
-
-✅ Páginas de servicios
-consultoria-ti.blade.php – Consultoría tecnológica
-
-ciberseguridad.blade.php – Soluciones de seguridad informática
-
-✅ Páginas de soluciones
-kibi.blade.php – Plataforma de Business Intelligence
-
-🔄 Páginas pendientes
-Auditorías
-
-Soluciones SaaS
-
-Reingeniería
-
-Soluciones a medida
-
-Track Safe
-
-🗺️ Configuración de Google Maps
-Opción 1: Mapa embebido (actual)
-No requiere API key. Ideal para una implementación rápida y básica.
-
-Opción 2: API de Google Maps (recomendado)
-Para una experiencia más interactiva:
-
-Obtén una API Key desde Google Cloud Console
-
-Habilita la Maps JavaScript API
-
-Agrega la clave en resources/views/pages/contacto.blade.php:
-
-javascript
-const API_KEY = 'TU_API_KEY_AQUI';
-Ubicación configurada:
-📍 02 de Marzo #807, colonia centro, Texcoco, Estado de México, C.P. 56100
-📌 Coordenadas: 19.5119, -98.8829
-
-✨ Características del Tema
-Efectos visuales
-Glass morphism (transparencia + desenfoque)
-
-Gradientes dinámicos (azules y cianes)
-
-Animaciones AOS al hacer scroll
-
-Hover effects suaves en elementos interactivos
-
-Componentes principales
-Navegación con dropdown tipo glass
-
-Cards con bordes sutiles y transparencia
-
-Botones con gradientes tecnológicos
-
-Iconos de Material Design Icons con colores temáticos
-
-Responsive Design
-Enfoque Mobile First
-
-Breakpoints: sm, md, lg, xl
-
-Sistema de grid flexible y adaptable
-
-🛠️ Tecnologías utilizadas
-Tecnología	Propósito
-Laravel	Backend y lógica del sitio
-Blade	Motor de plantillas de Laravel
-Tailwind CSS	Estilos utility-first
-Material Icons	Iconografía consistente
-AOS	Animaciones al hacer scroll
-Google Maps API	Mapas y ubicación interactiva
-📱 Redes Sociales
-Facebook: FerTech en Facebook
-
-Twitter, LinkedIn, Instagram, YouTube: (en desarrollo)
-
-📞 Información de Contacto
-Dirección: 02 de Marzo #807, colonia centro, Texcoco, Estado de México, C.P. 56100
-
-Teléfonos: +52 55 1234 5678 / +52 55 1234 5679
-
-Email: info@fertech.com / soporte@fertech.com
-
-Horarios:
-
-Lunes a Viernes: 9:00 AM – 6:00 PM
-
-Sábados: 9:00 AM – 2:00 PM
-
-🔧 Instalación y Configuración
-Sigue estos pasos para levantar el proyecto localmente:
-
-bash
-git clone [URL_DEL_REPOSITORIO]
-cd pagina-web-fer
+```powershell
 composer install
-npm install
-cp .env.example .env
+Copy-Item .env.example .env
 php artisan key:generate
+npm install
+```
+
+Edita `.env` y configura la base de datos y los servicios que vayas a utilizar. Para SQLite, configura `DB_CONNECTION=sqlite` y crea el archivo de base de datos si aún no existe:
+
+```powershell
+if (-not (Test-Path .\database\database.sqlite)) {
+    New-Item -ItemType File .\database\database.sqlite | Out-Null
+}
+```
+
+Ejecuta las migraciones, crea el enlace de almacenamiento y compila los recursos:
+
+```powershell
 php artisan migrate
-npm run dev
+php artisan storage:link
+npm run build
+```
+
+Para desarrollo, `composer run dev` inicia el servidor, Vite y los procesos de cola y logs definidos por el proyecto:
+
+```powershell
+composer run dev
+```
+
+También puedes iniciar el servidor y Vite por separado, cada uno en su propia terminal:
+
+```powershell
 php artisan serve
-📝 Notas de Desarrollo
-El tema oscuro se aplica de forma consistente en todas las páginas.
+npm run dev
+```
 
-Los colores siguen fielmente la paleta tecnológica definida.
+La aplicación quedará disponible normalmente en `http://127.0.0.1:8000`.
 
-Todos los elementos interactivos incluyen efectos hover.
+## Pruebas
 
-El diseño es completamente responsive.
+Ejecuta la suite de pruebas con:
 
-Las animaciones mejoran la experiencia sin resultar intrusivas.
+```powershell
+composer test
+```
 
-🎯 Próximos Pasos
-Completar páginas pendientes con el mismo tema oscuro
+O directamente con Artisan:
 
-Optimizar imágenes para mejorar rendimiento
+```powershell
+php artisan test
+```
 
-Implementar formularios funcionales con validación
+La configuración de pruebas usa SQLite en memoria.
 
-Agregar más animaciones y micro-interacciones
+## Estructura principal
 
-Optimizar SEO con meta tags y datos estructurados
+| Ruta | Contenido |
+| --- | --- |
+| `app/` | Controladores, modelos, middleware y lógica de la aplicación |
+| `database/` | Migraciones, seeders y factories |
+| `resources/views/` | Vistas Blade |
+| `resources/css/` y `resources/js/` | Recursos del frontend |
+| `routes/web.php` | Rutas web |
+| `tests/` | Pruebas feature y unitarias |
 
+## Configuración y seguridad
+
+- `.env` contiene configuración local y credenciales; está excluido de Git. No lo compartas ni lo subas al repositorio.
+- Usa `.env.example` como plantilla y agrega credenciales propias solamente en `.env`.
+- Las integraciones externas deben configurarse antes de habilitarlas. No uses credenciales de producción en desarrollo.
+- No cargues datos reales o sensibles en el tablero SOC demostrativo.
+
+## Solución de problemas
+
+- **`Could not open input file: artisan`**: ejecuta los comandos desde la raíz del proyecto, donde se encuentra `artisan`.
+- **No se encuentra `vendor/autoload.php`**: ejecuta `composer install` desde la raíz.
+- **Error de base de datos**: revisa las variables `DB_*` de `.env`, confirma que el servicio esté disponible y vuelve a ejecutar `php artisan migrate`.
+- **Error 500**: revisa `storage/logs/laravel.log`, confirma que `APP_KEY` esté generado y limpia cachés con `php artisan optimize:clear`.
+- **Advertencia de `memory_limit` en PHP CLI**: revisa qué `php.ini` utiliza la terminal con `php --ini`. No configures `memory_limit=0`; usa un límite positivo o `-1` si se requiere memoria ilimitada.
