@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Token de sesión - SoftLinkIA</title>
+    <title>Token de sesión - Nssec</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -57,13 +57,13 @@
 <body>
     <div class="header">
         <h1>Token de sesión</h1>
-        <p>SoftLinkIA</p>
+        <p>Nssec</p>
     </div>
 
     <div class="content">
         <h2>Hola {{ $user->name }},</h2>
 
-        <p>Hemos generado un token de sesión para tu cuenta en SoftLinkIA.</p>
+        <p>Hemos generado un token de sesión para tu cuenta en Nssec.</p>
 
         <p><strong>Tu token de sesión es:</strong></p>
         <div class="token-box">
@@ -94,7 +94,7 @@
 
     <div class="footer">
         <p>Este es un email automático, por favor no respondas a este mensaje.</p>
-        <p>&copy; {{ date('Y') }} SoftLinkIA. Todos los derechos reservados.</p>
+        <p>&copy; {{ date('Y') }} Nssec. Todos los derechos reservados.</p>
     </div>
 </body>
 </html>

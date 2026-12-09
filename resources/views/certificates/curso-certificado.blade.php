@@ -19,7 +19,7 @@
                 <div class="logo-icon">
                     <span class="material-icons" style="font-size: 48px; color: white;">school</span>
     </div>
-                <div class="logo-text">SOFTLINKIA</div>
+                <div class="logo-text">Nssec</div>
                 <div class="logo-subtitle">Centro de Excelencia</div>
 
                 <div class="certificate-id">
@@ -123,7 +123,7 @@
             <p class="cert-subtitle">{{ $curso->categoria->nombre ?? 'General' }} - Nivel {{ ucfirst($nivelDificultad) }}</p>
 
             <p class="cert-description">
-                cumpliendo con todos los requisitos y criterios para esta certificación a través de entrenamiento y evaluación administrada por SoftLinkIA.
+                cumpliendo con todos los requisitos y criterios para esta certificación a través de entrenamiento y evaluación administrada por Nssec.
             </p>
 
             <div class="date-section">
@@ -152,14 +152,14 @@
                 <div class="signature">
                     <div class="signature-line"></div>
                     <div class="signature-name">
-                        {{ optional($curso->creador)->name ?? 'SoftLinkIA' }} {{ optional($curso->creador)->apellido_paterno ?? '' }}
+                        {{ optional($curso->creador)->name ?? 'Nssec' }} {{ optional($curso->creador)->apellido_paterno ?? '' }}
                     </div>
                     <div class="signature-title">Instructor del Curso</div>
             </div>
 
                 <div class="signature">
                     <div class="signature-line"></div>
-                    <div class="signature-name">SoftLinkIA</div>
+                    <div class="signature-name">Nssec</div>
                     <div class="signature-title">Director Ejecutivo</div>
                 </div>
                 </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Verificar Certificado - SoftLinkIA')
+@section('title', 'Verificar Certificado - Nssec')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
@@ -24,7 +24,7 @@
                     Verificación de Certificado
                 </h1>
                 <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                    Verifica la autenticidad de un certificado de SoftLinkIA
+                    Verifica la autenticidad de un certificado de Nssec
                 </p>
             </div>
         </div>

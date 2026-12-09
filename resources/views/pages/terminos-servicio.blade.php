@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Términos de Servicio - SoftLinkIA')
+@section('title', 'Términos de Servicio - Nssec')
 
 @section('content')
     <!-- Hero Section -->
@@ -59,7 +59,7 @@
                                 1. Aceptación de los Términos
                             </h2>
                             <p class="leading-relaxed mb-4">
-                                Al acceder y utilizar los servicios de SoftLinkIA, aceptas estar sujeto a estos Términos de Servicio y todas las leyes y regulaciones aplicables. Si no estás de acuerdo con alguno de estos términos, no debes utilizar nuestros servicios.
+                                Al acceder y utilizar los servicios de Nssec, aceptas estar sujeto a estos Términos de Servicio y todas las leyes y regulaciones aplicables. Si no estás de acuerdo con alguno de estos términos, no debes utilizar nuestros servicios.
                             </p>
                         </div>
 
@@ -69,7 +69,7 @@
                                 2. Descripción de Servicios
                             </h2>
                             <p class="leading-relaxed mb-4">
-                                SoftLinkIA proporciona servicios de desarrollo de software, consultoría en tecnología, inteligencia artificial y soluciones digitales. Nuestros servicios incluyen pero no se limitan a:
+                                Nssec proporciona servicios de desarrollo de software, consultoría en tecnología, inteligencia artificial y soluciones digitales. Nuestros servicios incluyen pero no se limitan a:
                             </p>
                             <ul class="list-disc list-inside space-y-2 ml-4">
                                 <li>Desarrollo de aplicaciones web y móviles</li>
@@ -103,7 +103,7 @@
                                 4. Propiedad Intelectual
                             </h2>
                             <p class="leading-relaxed mb-4">
-                                Todos los derechos de propiedad intelectual relacionados con nuestros servicios, incluyendo pero no limitado a software, diseños, contenido y marcas comerciales, son propiedad de SoftLinkIA o sus licenciantes.
+                                Todos los derechos de propiedad intelectual relacionados con nuestros servicios, incluyendo pero no limitado a software, diseños, contenido y marcas comerciales, son propiedad de Nssec o sus licenciantes.
                             </p>
                             <p class="leading-relaxed">
                                 Los desarrollos personalizados realizados para clientes específicos seguirán los términos acordados en el contrato correspondiente.
@@ -116,7 +116,7 @@
                                 5. Limitación de Responsabilidad
                             </h2>
                             <p class="leading-relaxed mb-4">
-                                SoftLinkIA no será responsable por daños indirectos, incidentales, especiales o consecuentes que resulten del uso o la imposibilidad de usar nuestros servicios, incluso si hemos sido advertidos de la posibilidad de tales daños.
+                                Nssec no será responsable por daños indirectos, incidentales, especiales o consecuentes que resulten del uso o la imposibilidad de usar nuestros servicios, incluso si hemos sido advertidos de la posibilidad de tales daños.
                             </p>
                         </div>
 
@@ -149,7 +149,7 @@
                                 Si tienes preguntas sobre estos Términos de Servicio, puedes contactarnos:
                             </p>
                             <div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
-                                <p class="mb-2"><strong class="text-purple-400">Email:</strong> legal@softlinkia.com</p>
+                                <p class="mb-2"><strong class="text-purple-400">Email:</strong> legal@Nssec.com</p>
                                 <p class="mb-2"><strong class="text-purple-400">Teléfono:</strong> +52 55 2261 4633</p>
                                 <p><strong class="text-purple-400">Dirección:</strong> Ciudad de México, México</p>
                             </div>

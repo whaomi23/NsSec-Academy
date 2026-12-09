@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'SoftLinkIA - Software, AI and Digital Solutions')
+@section('title', 'Nssec - Software, AI and Digital Solutions')
 
 @section('content')
     <!-- Incluir el layout de modales -->
@@ -126,94 +126,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
             <div class="text-center mb-16 slide-up-animation" data-aos="fade-up">
                 <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 text-glow">
-                    Confían en <span class="text-cyan-400 gradient-text">Nosotros</span>
+                    Confía en <span class="text-cyan-400 gradient-text">Nssec</span>
                 </h2>
                 <p class="text-xl text-slate-300 max-w-3xl mx-auto">
                     Organizaciones líderes confían en nuestra experiencia y soluciones tecnológicas
                 </p>
             </div>
 
-            <!-- Carrusel de logos de clientes -->
-            <div class="glass-effect-enhanced rounded-3xl p-4 sm:p-8 md:p-12 mx-auto max-w-5xl mb-8 floating-card" data-aos="fade-up" data-aos-delay="200">
-                <!-- Carrusel rotativo de logos -->
-                <div class="mb-8" data-aos="fade-up">
-                    <div class="relative overflow-hidden">
-                        <!-- Contenedor del carrusel -->
-                        <div id="carousel-container" class="flex transition-transform duration-700 ease-in-out" style="transform: translateX(0%)">
-                            <!-- Logo 1 - SEDENA -->
-                            <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center" data-client="0">
-                                <div class="client-logo-main cursor-pointer transform transition-all duration-500 hover:scale-110">
-                                    <img src="/images/logos/Sedena.png" alt="SEDENA" class="h-20 sm:h-24 md:h-28 w-auto object-contain filter hover:drop-shadow-2xl">
-                                </div>
-                            </div>
-                            <!-- Logo 2 - Telmex -->
-                            <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center" data-client="1">
-                                <div class="client-logo-main cursor-pointer transform transition-all duration-500 hover:scale-110">
-                                    <img src="/images/logos/telmex.svg" alt="Telmex" class="h-16 sm:h-20 md:h-24 w-auto object-contain filter hover:drop-shadow-2xl">
-                                </div>
-                            </div>
-                            <!-- Logo 3 - TCF -->
-                            <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center" data-client="2">
-                                <div class="client-logo-main cursor-pointer transform transition-all duration-500 hover:scale-110">
-                                    <img src="/images/logos/TCF.png" alt="TCF" class="h-20 sm:h-24 md:h-28 w-auto object-contain filter hover:drop-shadow-2xl">
-                                </div>
-                            </div>
-                            <!-- Logo 4 - SAT -->
-                            <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center" data-client="3">
-                                <div class="client-logo-main cursor-pointer transform transition-all duration-500 hover:scale-110">
-                                    <img src="/images/logos/SAT.png" alt="SAT" class="h-16 sm:h-20 md:h-24 w-auto object-contain filter hover:drop-shadow-2xl">
-                                </div>
-                            </div>
-                            <!-- Logo 5 - Banco Bienestar -->
-                            <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center" data-client="4">
-                                <div class="client-logo-main cursor-pointer transform transition-all duration-500 hover:scale-110">
-                                    <img src="/images/logos/banco-bienestar.svg" alt="Banco Bienestar" class="h-16 sm:h-20 md:h-24 w-auto object-contain filter hover:drop-shadow-2xl">
-                                </div>
-                            </div>
-                            <!-- Logo 6 - INFONAVIT -->
-                            <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center" data-client="5">
-                                <div class="client-logo-main cursor-pointer transform transition-all duration-500 hover:scale-110">
-                                    <img src="/images/logos/infonavit.jpg" alt="INFONAVIT" class="h-16 sm:h-20 md:h-24 w-auto object-contain filter hover:drop-shadow-2xl">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Línea divisoria -->
-                <div class="border-t border-slate-700 my-6"></div>
-
-                <!-- Testimonial destacado -->
-                <div id="testimonial-card" class="relative overflow-hidden">
-                    <div class="flex flex-col items-center text-center px-8 sm:px-12 md:px-16 lg:px-20">
-                        <div class="max-w-4xl">
-                            <p id="client-testimonial" class="text-slate-300 text-lg sm:text-xl md:text-2xl italic leading-relaxed mb-6 sm:mb-8">"FerTech ha sido fundamental en la modernización de nuestros sistemas de seguridad, proporcionando soluciones robustas y confiables que cumplen con los más altos estándares de calidad."</p>
-                            <div class="mb-6 sm:mb-8">
-                                <h3 id="client-name" class="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-2">SEDENA</h3>
-                                <p id="client-position" class="text-cyan-400 text-base sm:text-lg md:text-xl">Secretaría de la Defensa Nacional</p>
-                            </div>
-                        </div>
-
-                        <!-- Indicadores de testimonios -->
-                        <div class="flex justify-center space-x-3 mt-6">
-                            <button class="w-3 h-3 rounded-full bg-slate-600 hover:bg-cyan-400 transition-all duration-300 client-dot active hover:scale-125" data-index="0"></button>
-                            <button class="w-3 h-3 rounded-full bg-slate-600 hover:bg-cyan-400 transition-all duration-300 client-dot hover:scale-125" data-index="1"></button>
-                            <button class="w-3 h-3 rounded-full bg-slate-600 hover:bg-cyan-400 transition-all duration-300 client-dot hover:scale-125" data-index="2"></button>
-                            <button class="w-3 h-3 rounded-full bg-slate-600 hover:bg-cyan-400 transition-all duration-300 client-dot hover:scale-125" data-index="3"></button>
-                            <button class="w-3 h-3 rounded-full bg-slate-600 hover:bg-cyan-400 transition-all duration-300 client-dot hover:scale-125" data-index="4"></button>
-                            <button class="w-3 h-3 rounded-full bg-slate-600 hover:bg-cyan-400 transition-all duration-300 client-dot hover:scale-125" data-index="5"></button>
-                        </div>
-
-                        <!-- Botones de navegación - Solo visible en escritorio -->
-                        <button id="prev-btn" class="hidden sm:flex absolute left-2 md:left-4 lg:left-8 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-slate-800/90 hover:bg-slate-700 rounded-full items-center justify-center transition-all duration-300 hover:scale-110 border border-slate-600 shadow-lg z-10">
-                            <span class="material-icons text-cyan-400 text-xl">chevron_left</span>
-                        </button>
-                        <button id="next-btn" class="hidden sm:flex absolute right-2 md:right-4 lg:right-8 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-slate-800/90 hover:bg-slate-700 rounded-full items-center justify-center transition-all duration-300 hover:scale-110 border border-slate-600 shadow-lg z-10">
-                            <span class="material-icons text-cyan-400 text-xl">chevron_right</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+       
         </div>
     </section>
 
@@ -1280,52 +1200,7 @@
         </div>
     </section>
 
-    <!-- Mapa -->
-    <section class="py-16 bg-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-                    Mapa
-                </h2>
-                <p class="text-xl text-slate-300 max-w-2xl mx-auto">
-                    Visítanos en nuestras oficinas en Texcoco, Estado de México
-                </p>
-            </div>
-
-            <div class="unified-card overflow-hidden" data-aos="fade-up" data-aos-delay="200">
-                <div class="map-container">
-                    <div id="map" class="h-72 sm:h-80 md:h-96 w-full"></div>
-                </div>
-                <div class="p-6 bg-slate-800/50 border-t border-slate-700">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <span class="material-icons text-cyan-400 mr-3">location_on</span>
-                            <div>
-                                <p class="text-white font-medium">02 de Marzo, número 807</p>
-                                <p class="text-slate-300 text-sm">Colonia Centro, Texcoco, Estado de México, C.P. 56100</p>
-                            </div>
-                        </div>
-                        <a href="https://maps.google.com/?q=02+de+Marzo+807+Texcoco+Estado+de+México+México" target="_blank"
-                           class="group relative overflow-hidden bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-500 transform hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/25 inline-flex items-center">
-                            <!-- Efectos de fondo animados -->
-                            <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-pulse"></div>
-                            <div class="absolute inset-0 bg-gradient-to-45 from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer"></div>
-
-                            <!-- Partículas de neón -->
-                            <div class="absolute top-2 left-4 w-1 h-1 bg-cyan-300 rounded-full opacity-0 group-hover:opacity-100 animate-ping" style="animation-delay: 0.1s"></div>
-                            <div class="absolute bottom-3 right-6 w-1 h-1 bg-blue-300 rounded-full opacity-0 group-hover:opacity-100 animate-ping" style="animation-delay: 0.3s"></div>
-
-                            <span class="material-icons mr-2 text-xl group-hover:rotate-12 transition-transform duration-500 relative z-10 group-hover:text-yellow-300">directions</span>
-                            <span class="relative z-10">Cómo llegar</span>
-
-                            <!-- Borde de neón -->
-                            <div class="absolute inset-0 rounded-xl border-2 border-cyan-400/50 group-hover:border-cyan-300 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] transition-all duration-500"></div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  
 @endsection
 
 @section('styles')
@@ -1836,11 +1711,11 @@
 
         <div class="relative z-10 flex flex-col items-center text-center">
             <div class="bg-white rounded-full p-3 shadow-md mb-4">
-                <img src="{{ asset('images/logos/SoftLinkIA.png') }}" class="w-24 h-24">
+                <img src="{{ asset('images/logos/Nssec.png') }}" class="w-24 h-24" alt="Nssec">
             </div>
             <div class="text-slate-300">
-                02 de Marzo, número 807<br>
-                Colonia Centro, Texcoco<br>
+                Av San Francisco<br>
+                Colonia Centro, Nextlalapan<br>
                 Estado de México, C.P. 56100
             </div>
         </div>
@@ -1873,45 +1748,7 @@
 
     window.addEventListener('load', initMap);
 
-    // Datos de clientes para el carrusel
-    const clientsData = [
-        {
-            name: 'SEDENA',
-            position: 'Secretaría de la Defensa Nacional',
-            logo: '/images/logos/sedena.svg',
-            testimonial: '"FerTech ha sido fundamental en la modernización de nuestros sistemas de seguridad, proporcionando soluciones robustas y confiables que cumplen con los más altos estándares de calidad."'
-        },
-        {
-            name: 'Telmex',
-            position: 'Telecomunicaciones de México',
-            logo: '/images/logos/telmex.svg',
-            testimonial: '"La implementación de las soluciones de FerTech ha mejorado significativamente nuestra eficiencia operativa y la experiencia de nuestros clientes."'
-        },
-        {
-            name: 'TCF',
-            position: 'Tecnología y Consultoría Financiera',
-            logo: '/images/logos/TCF.png',
-            testimonial: '"FerTech ha demostrado un profundo conocimiento en el sector financiero, entregando soluciones que superan nuestras expectativas de seguridad y rendimiento."'
-        },
-        {
-            name: 'SAT',
-            position: 'Servicio de Administración Tributaria',
-            logo: '/images/logos/SAT.png',
-            testimonial: '"La colaboración con FerTech ha sido clave para modernizar nuestros procesos digitales y mejorar la experiencia de los contribuyentes."'
-        },
-        {
-            name: 'Banco Bienestar',
-            position: 'Banco del Bienestar',
-            logo: '/images/logos/banco-bienestar.svg',
-            testimonial: '"FerTech ha sido un socio estratégico en el desarrollo de nuestras plataformas digitales, garantizando accesibilidad y seguridad para todos nuestros usuarios."'
-        },
-        {
-            name: 'INFONAVIT',
-            position: 'Instituto del Fondo Nacional de la Vivienda para los Trabajadores',
-            logo: '/images/logos/infonavit.jpg',
-            testimonial: '"FerTech ha transformado nuestros procesos digitales, proporcionando soluciones innovadoras que mejoran la experiencia de nuestros afiliados en el acceso a la vivienda."'
-        }
-    ];
+ 
 
     // Elementos DOM
     const carouselContainer = document.getElementById('carousel-container');

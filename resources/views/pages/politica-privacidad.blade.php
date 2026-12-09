@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Política de Privacidad - SoftLinkIA')
+@section('title', 'Política de Privacidad - Nssec')
 
 @section('content')
     <!-- Hero Section -->
@@ -59,7 +59,7 @@
                                 1. Información que Recopilamos
                             </h2>
                             <p class="leading-relaxed mb-4">
-                                En SoftLinkIA, recopilamos información que nos proporcionas directamente cuando utilizas nuestros servicios, incluyendo:
+                                En Nssec, recopilamos información que nos proporcionas directamente cuando utilizas nuestros servicios, incluyendo:
                             </p>
                             <ul class="list-disc list-inside space-y-2 ml-4">
                                 <li>Información de contacto (nombre, email, teléfono)</li>
@@ -154,7 +154,7 @@
                                 Si tienes preguntas sobre esta Política de Privacidad o deseas ejercer tus derechos, puedes contactarnos:
                             </p>
                             <div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
-                                <p class="mb-2"><strong class="text-cyan-400">Email:</strong> privacidad@softlinkia.com</p>
+                                <p class="mb-2"><strong class="text-cyan-400">Email:</strong> privacidad@Nssec.com</p>
                                 <p class="mb-2"><strong class="text-cyan-400">Teléfono:</strong> +52 55 2261 4633</p>
                                 <p><strong class="text-cyan-400">Dirección:</strong> Ciudad de México, México</p>
                             </div>

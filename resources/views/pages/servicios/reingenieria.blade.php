@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Reingeniería - SoftLinkIA')
+@section('title', 'Reingeniería - Nssec')
 
 @section('content')
     <!-- Hero Section -->

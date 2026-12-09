@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Política de Cookies - SoftLinkIA')
+@section('title', 'Política de Cookies - Nssec')
 
 @section('content')
     <!-- Hero Section -->
@@ -171,7 +171,7 @@
                                 Si tienes preguntas sobre nuestra Política de Cookies, puedes contactarnos:
                             </p>
                             <div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
-                                <p class="mb-2"><strong class="text-green-400">Email:</strong> cookies@softlinkia.com</p>
+                                <p class="mb-2"><strong class="text-green-400">Email:</strong> cookies@Nssec.com</p>
                                 <p class="mb-2"><strong class="text-green-400">Teléfono:</strong> +52 55 2261 4633</p>
                                 <p><strong class="text-green-400">Dirección:</strong> Ciudad de México, México</p>
                             </div>

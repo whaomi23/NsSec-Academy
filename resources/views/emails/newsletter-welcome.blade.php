@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>SoftLinkIA Newsletter</title>
+  <title>Nssec Newsletter</title>
 </head>
 <body style="margin:0; font-family:Arial, Helvetica, sans-serif; background-color:#f5f7fb; color:#333;">
 
@@ -10,7 +10,7 @@
   <table width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr>
       <td align="center" style="background:linear-gradient(135deg,#4a00e0,#8e2de2); padding:40px; color:#fff;">
-        <h1 style="margin:0; font-size:28px;">🚀 ¡Bienvenido a SoftLinkIA!</h1>
+        <h1 style="margin:0; font-size:28px;">🚀 ¡Bienvenido a Nssec!</h1>
         <p style="margin:8px 0 0; font-size:16px;">Tu plataforma de aprendizaje en desarrollo de software e Inteligencia Artificial</p>
       </td>
     </tr>
@@ -325,7 +325,7 @@
   <table width="100%" cellpadding="20" cellspacing="0" border="0" style="background:#f0f0f0;">
     <tr>
       <td align="center" style="font-size:12px; color:#777;">
-        © 2025 SoftLinkIA. Todos los derechos reservados. <br>
+        © 2025 Nssec. Todos los derechos reservados. <br>
         Recibes este correo porque te suscribiste a nuestra comunidad.
       </td>
     </tr>

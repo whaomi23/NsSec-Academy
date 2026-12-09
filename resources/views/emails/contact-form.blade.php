@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Formulario de Contacto - SoftLinkIA</title>
+    <title>Formulario de Contacto - Nssec</title>
 </head>
 <body style="margin:0; font-family:Arial, Helvetica, sans-serif; background-color:#f5f7fb; color:#333;">
 
@@ -11,7 +11,7 @@
     <tr>
       <td align="center" style="background:linear-gradient(135deg,#4a00e0,#8e2de2); padding:40px; color:#fff;">
         <h1 style="margin:0; font-size:28px;">🚀 Nuevo Formulario de Contacto</h1>
-        <p style="margin:8px 0 0; font-size:16px;">SoftLinkIA - Desarrollo de Software e IA</p>
+        <p style="margin:8px 0 0; font-size:16px;">Nssec - Desarrollo de Software e IA</p>
       </td>
     </tr>
   </table>
@@ -158,9 +158,9 @@
   <table width="100%" cellpadding="20" cellspacing="0" border="0" style="background:#f0f0f0;">
     <tr>
       <td align="center" style="font-size:12px; color:#777;">
-        <strong>SoftLinkIA</strong> - Desarrollo de Software e Inteligencia Artificial<br>
-        📧 <a href="mailto:contacto@softlinkia.com" style="color:#4a00e0; text-decoration:none; font-weight:500;">contacto@softlinkia.com</a> | 
-        🌐 <a href="https://softlinkia.com" style="color:#4a00e0; text-decoration:none; font-weight:500;">softlinkia.com</a><br>
+        <strong>Nssec</strong> - Desarrollo de Software e Inteligencia Artificial<br>
+        📧 <a href="mailto:contacto@Nssec.com" style="color:#4a00e0; text-decoration:none; font-weight:500;">contacto@Nssec.com</a> | 
+        🌐 <a href="https://Nssec.com" style="color:#4a00e0; text-decoration:none; font-weight:500;">Nssec.com</a><br>
         Este email fue generado automáticamente desde nuestro formulario de contacto web.<br>
         IP: {{ $ip_address }} | User Agent: {{ substr($user_agent, 0, 100) }}...
       </td>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $casoExito->titulo . ' - SoftLinkIA')
+@section('title', $casoExito->titulo . ' - Nssec')
 
 @section('content')
     <div class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">

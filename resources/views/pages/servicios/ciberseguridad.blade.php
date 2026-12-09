@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ciberseguridad - SoftLinkIA')
+@section('title', 'Ciberseguridad - Nssec')
 
 @section('content')
 <div class="overflow-x-hidden">

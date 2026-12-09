@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienvenido a SoftLinkIA</title>
+    <title>Bienvenido a Nssec</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -45,14 +45,14 @@
 </head>
 <body>
     <div class="header">
-        <h1>¡Bienvenido a SoftLinkIA!</h1>
+        <h1>¡Bienvenido a Nssec!</h1>
         <p>Tu plataforma de aprendizaje en línea</p>
     </div>
 
     <div class="content">
         <h2>Hola {{ $user->name }},</h2>
 
-        <p>¡Gracias por registrarte en SoftLinkIA! Estamos emocionados de tenerte como parte de nuestra comunidad de aprendizaje.</p>
+        <p>¡Gracias por registrarte en Nssec! Estamos emocionados de tenerte como parte de nuestra comunidad de aprendizaje.</p>
 
         <p>Para completar tu registro y acceder a todos nuestros cursos y recursos, necesitas verificar tu dirección de email.</p>
 
@@ -78,7 +78,7 @@
 
     <div class="footer">
         <p>Este es un email automático, por favor no respondas a este mensaje.</p>
-        <p>&copy; {{ date('Y') }} SoftLinkIA. Todos los derechos reservados.</p>
+        <p>&copy; {{ date('Y') }} Nssec. Todos los derechos reservados.</p>
     </div>
 </body>
 </html>

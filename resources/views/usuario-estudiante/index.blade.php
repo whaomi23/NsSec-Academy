@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Bienvenido - SoftLinkIA')
+@section('title', 'Bienvenido - Nssec')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative">
@@ -17,11 +17,11 @@
                     <span class="material-icons text-white text-5xl sm:text-6xl drop-shadow-[0_0_8px_rgba(34,211,238,.55)]" style="filter: drop-shadow(0 0 12px rgba(34,211,238,0.6));">school</span>
                 </div>
             </div>
-            <!-- SoftlinkIA Friend (floating buddy) -->
+            <!-- Nssec Friend (floating buddy) -->
             <div id="sl-friend" class="absolute right-3 bottom-3 sm:right-6 sm:bottom-6 select-none pointer-events-none z-[1500]">
                 <div class="relative w-20 h-20 sm:w-28 sm:h-28">
                     <div id="sl-friend-bubble" class="absolute -top-12 sm:-top-16 right-0 max-w-[180px] sm:max-w-[220px] text-xs sm:text-sm bg-white/95 text-slate-900 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-md border border-slate-200 hidden"></div>
-                    <img src="{{ asset('wallpaper-media/softlinkia-friend.png') }}" alt="SoftlinkIA Friend" class="w-20 h-20 sm:w-28 sm:h-28 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,.55)] sl-float"/>
+                    <img src="{{ asset('wallpaper-media/Nssec-friend.png') }}" alt="Nssec Friend" class="w-20 h-20 sm:w-28 sm:h-28 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,.55)] sl-float"/>
                 </div>
             </div>
             <h2 class="text-white text-sm sm:text-lg font-semibold tracking-wider uppercase font-mono">
@@ -42,13 +42,13 @@
         <!-- CRT scanlines overlay -->
         <div class="crt-overlay absolute inset-0 pointer-events-none z-0"></div>
 
-        <!-- SoftlinkIA Friend (persistent on page) -->
+        <!-- Nssec Friend (persistent on page) -->
         <div id="sl-friend-main" class="fixed right-2 bottom-2 sm:right-4 sm:bottom-4 z-[900] select-none">
             <div class="relative w-20 h-20 sm:w-28 sm:h-28 draggable" id="sl-friend-main-avatar">
                 <div id="sl-friend-main-bubble" class="absolute -top-20 sm:-top-24 right-0 max-w-[280px] sm:max-w-[360px] text-xs sm:text-sm bg-slate-900/70 backdrop-blur text-white/95 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-lg border border-white/10 hidden">
                     <div class="bubble-dots"><span></span><span></span><span></span></div>
                 </div>
-                <img src="{{ asset('wallpaper-media/softlinkia-friend.png') }}" alt="SoftlinkIA Friend" class="w-20 h-20 sm:w-28 sm:h-28 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,.55)] sl-float"/>
+                <img src="{{ asset('wallpaper-media/Nssec-friend.png') }}" alt="Nssec Friend" class="w-20 h-20 sm:w-28 sm:h-28 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,.55)] sl-float"/>
             </div>
         </div>
         <!-- Hero -->
@@ -57,7 +57,7 @@
             <div class="relative rounded-xl sm:rounded-2xl border border-slate-300/10 bg-white/10 backdrop-blur-lg p-4 sm:p-6 lg:p-10 shadow-[0_8px_24px_rgba(2,6,23,0.35)]">
                 <!-- Hero Toast (buddy talks here) -->
                 <div id="hero-buddy-bubble" class="hidden absolute top-2 right-2 sm:top-4 sm:right-4 max-w-[280px] sm:max-w-[420px] text-xs sm:text-sm bg-slate-900/70 backdrop-blur text-white/95 rounded-xl sm:rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl border border-white/10">
-                    <div id="hero-buddy-text">Hola! Soy tu amigo SoftlinkIA.</div>
+                    <div id="hero-buddy-text">Hola! Soy tu amigo Nssec.</div>
                 </div>
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6">
                     <div class="flex-1">
@@ -82,7 +82,7 @@
                     </div>
                     <div class="flex-shrink-0 mt-4 md:mt-0 flex justify-center">
                         <div class="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-cyan-500/30 to-indigo-500/30 border border-cyan-400/20 flex items-center justify-center">
-                            <img src="{{ asset('wallpaper-media/softlinkia-friend.png') }}" alt="SoftlinkIA Friend" class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,0.55)]" />
+                            <img src="{{ asset('wallpaper-media/Nssec-friend.png') }}" alt="Nssec Friend" class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,0.55)]" />
                         </div>
                     </div>
                 </div>

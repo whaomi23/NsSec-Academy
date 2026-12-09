@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mis Cursos Adquiridos - SoftLinkIA')
+@section('title', 'Mis Cursos Adquiridos - Nssec')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">

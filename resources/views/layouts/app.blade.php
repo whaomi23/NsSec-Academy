@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'SoftLinkIA - Software, AI and Digital Solutions')</title>
+    <title>@yield('title', 'Nssec - Software, AI and Digital Solutions')</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('images/logos/SoftLinkIA.ico') }}">
@@ -765,8 +765,8 @@
                 <!-- Logo (positioned absolutely to the left) -->
                 <div class="absolute left-0 flex-shrink-0">
                     <a href="{{ route('home') }}" class="flex items-center">
-                        <img src="{{ asset('images/logos/SoftLinkIA.ico') }}" alt="SoftLinkIA" class="w-8 h-8 mr-2">
-                        <span class="text-xl font-bold text-gradient">SoftLinkIA</span>
+                        <img src="{{ asset('images/logos/SoftLinkIA.ico') }}" alt="Nssec" class="w-8 h-8 mr-2">
+                        <span class="text-xl font-bold text-gradient">Nssec</span>
                     </a>
                 </div>
 
@@ -2524,15 +2524,11 @@
                 <!-- Company Info -->
                 <div class="col-span-1 md:col-span-2 text-center md:text-left">
                     <div class="flex items-center mb-4 justify-center md:justify-start">
-                        <img src="{{ asset('images/logos/SoftLinkIA.ico') }}" alt="SoftLinkIA" class="w-8 h-8 mr-2">
-                        <span class="text-xl font-bold text-gradient">SoftLinkIA</span>
+                        <img src="{{ asset('images/logos/SoftLinkIA.ico') }}" alt="Nssec" class="w-8 h-8 mr-2">
+                        <span class="text-xl font-bold text-gradient">Nssec</span>
                     </div>
                     <p class="text-slate-400 mb-4 max-w-md text-center md:text-left mx-auto md:mx-0">
-                        Líder en soluciones de software, inteligencia artificial y transformación digital. Transformamos
-                        ideas en realidades digitales
-                        <span class="inline sm:hidden">con 5 años de experiencia</span>
-                        <span class="hidden sm:inline">con más de 5 años de experiencia</span>
-                        en desarrollo frontend y optimización multiplataforma.
+                        Soluciones tecnológicas de alto impacto en software, ciberseguridad e inteligencia artificial.
                     </p>
                     <div class="flex space-x-4 justify-center md:justify-start">
                         <!-- Facebook -->
@@ -2650,18 +2646,9 @@
                 <div class="text-center md:text-left">
                     <h3 class="text-lg font-semibold mb-4 text-white text-center md:text-left">Contacto</h3>
                     <div class="space-y-2 text-slate-400">
-                        <div class="flex items-start justify-center md:justify-start">
-                            <span class="material-icons text-sm mr-2 text-cyan-400 mt-0.5">location_on</span>
-                            <span>02 de Marzo, número 807, colonia centro, Texcoco, Estado de México, México, C.P.
-                                56100</span>
-                        </div>
-                        <div class="flex items-center justify-center md:justify-start">
-                            <span class="material-icons text-sm mr-2 text-cyan-400">phone</span>
-                            <span>+52 55 2261 4633</span>
-                        </div>
                         <div class="flex items-center justify-center md:justify-start">
                             <span class="material-icons text-sm mr-2 text-cyan-400">email</span>
-                            <span>contact@softlinkia.com</span>
+                            <span>contact@nssec.com</span>
                         </div>
                     </div>
                 </div>
@@ -2671,8 +2658,7 @@
                 <div class="flex flex-col md:flex-row items-center justify-between space-y-3 md:space-y-0">
                     <!-- Copyright - Izquierda -->
                     <div class="text-center md:text-left">
-                        <p>&copy; SoftLinkIA Software, AI and Digital Solutions | {{ date('Y') }} | Todos los derechos
-                            reservados</p>
+                        <p>&copy; Nssec | {{ date('Y') }} | Todos los derechos reservados</p>
                     </div>
 
                     <!-- Políticas - Derecha -->

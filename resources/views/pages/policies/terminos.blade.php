@@ -11,7 +11,7 @@
         <div
             class="max-w-4xl mx-auto bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl shadow-lg p-8 mb-12 border border-gray-200 dark:border-gray-700">
             <p class="text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
-                Bienvenido a SoftlinkIA. Al acceder o utilizar nuestros servicios, usted acepta estar sujeto a estos
+                Bienvenido a Nssec. Al acceder o utilizar nuestros servicios, usted acepta estar sujeto a estos
                 términos de servicio. Por favor, léalos cuidadosamente.
             </p>
 
@@ -217,7 +217,7 @@
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                         <polyline points="22,6 12,13 2,6"></polyline>
                     </svg>
-                    <a href="mailto:legal@softlinkia.com" class="text-blue-500 hover:underline">legal@softlinkia.com</a>
+                    <a href="mailto:legal@Nssec.com" class="text-blue-500 hover:underline">legal@Nssec.com</a>
                 </div>
             </div>
         </div>

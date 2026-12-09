@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confirmación de Compra - SoftLinkIA</title>
+    <title>Confirmación de Compra - Nssec</title>
     <style>
         * {
             margin: 0;
@@ -277,7 +277,7 @@
         <!-- Header -->
         <div class="header">
             <div class="header-content">
-                <div class="logo">SoftLinkIA</div>
+                <div class="logo">Nssec</div>
                 <div class="success-icon">🎓</div>
                 <h1 style="font-size: 24px; margin: 0;">¡Compra Exitosa!</h1>
                 <p style="margin: 10px 0 0 0; opacity: 0.9;">Tu acceso a los cursos está listo</p>
@@ -354,7 +354,7 @@
             <div style="text-align: center; margin-top: 20px;">
                 <p style="color: #64748B; font-size: 14px;">
                     ¿Tienes preguntas? Contáctanos en
-                    <a href="mailto:soporte@softlinkia.com" style="color: #3B82F6;">soporte@softlinkia.com</a>
+                    <a href="mailto:soporte@Nssec.com" style="color: #3B82F6;">soporte@Nssec.com</a>
                 </p>
             </div>
         </div>
@@ -362,7 +362,7 @@
         <!-- Footer -->
         <div class="footer">
             <div class="footer-content">
-                <div class="footer-title">SoftLinkIA</div>
+                <div class="footer-title">Nssec</div>
                 <div class="footer-text">
                     Tu plataforma de aprendizaje en tecnología y desarrollo profesional.
                     <br>Transformando el futuro a través de la educación.

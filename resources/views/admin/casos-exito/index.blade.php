@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Casos de Éxito - SoftLinkIA')
+@section('title', 'Casos de Éxito - NssecA')
 
 @section('content')
     <div class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">

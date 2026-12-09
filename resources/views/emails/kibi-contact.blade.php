@@ -174,7 +174,7 @@
 
             <!-- CTA Button -->
             <div style="text-align: center;">
-                <a href="https://softlinkia.com/kibi" class="cta-button">
+                <a href="https://Nssec.com/kibi" class="cta-button">
                     Descubre más sobre KIBI
                 </a>
             </div>
@@ -187,17 +187,17 @@
             </div>
 
             <div class="contact-info">
-                <p><strong>SoftLinkIA - KIBI</strong></p>
+                <p><strong>Nssec - KIBI</strong></p>
                 <p>Plataforma Educativa Innovadora</p>
-                <p>📧 info@softlinkia.com</p>
-                <p>🌐 www.softlinkia.com</p>
+                <p>📧 info@Nssec.com</p>
+                <p>🌐 www.Nssec.com</p>
             </div>
 
             <div class="social-links">
-                <a href="https://facebook.com/softlinkia">Facebook</a>
-                <a href="https://twitter.com/softlinkia">Twitter</a>
-                <a href="https://linkedin.com/company/softlinkia">LinkedIn</a>
-                <a href="https://instagram.com/softlinkia">Instagram</a>
+                <a href="https://facebook.com/Nssec">Facebook</a>
+                <a href="https://twitter.com/Nssec">Twitter</a>
+                <a href="https://linkedin.com/company/Nssec">LinkedIn</a>
+                <a href="https://instagram.com/Nssec">Instagram</a>
             </div>
 
             <p style="font-size: 12px; color: #adb5bd; margin-top: 20px;">

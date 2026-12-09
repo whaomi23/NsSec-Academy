@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifica tu cuenta - SoftLinkIA</title>
+    <title>Verifica tu cuenta - Nssec</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -88,13 +88,13 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🔐 SoftLinkIA</h1>
+            <h1>🔐 Nssec</h1>
         </div>
 
         <div class="content">
             <h2>¡Hola {{ $user->nombreCompleto }}!</h2>
 
-            <p>Gracias por registrarte en SoftLinkIA. Para completar tu registro y acceder a todos nuestros servicios, necesitas verificar tu dirección de email.</p>
+            <p>Gracias por registrarte en Nssec. Para completar tu registro y acceder a todos nuestros servicios, necesitas verificar tu dirección de email.</p>
 
             <p>Haz clic en el botón de abajo para verificar tu cuenta:</p>
 
@@ -123,7 +123,7 @@
         </div>
 
         <div class="footer">
-            <p>© {{ date('Y') }} SoftLinkIA - Todos los derechos reservados</p>
+            <p>© {{ date('Y') }} Nssec - Todos los derechos reservados</p>
             <p>Este es un email automático, por favor no respondas a este mensaje.</p>
         </div>
     </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Track Safe - Solución de Seguridad y Monitoreo - SoftLinkIA')
+@section('title', 'Track Safe - Solución de Seguridad y Monitoreo - Nssec')
 
 @section('content')
     <!-- Hero Section -->

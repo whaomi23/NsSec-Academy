@@ -24,7 +24,7 @@
                     de Servicio</span>
             </h1>
             <p class="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
-                Lo que aceptas al usar SoftlinkIA y cómo protegemos nuestra relación.
+                Lo que aceptas al usar Nssec y cómo protegemos nuestra relación.
             </p>
         </div>
     </section>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Consultoría TI - SoftLinkIA')
+@section('title', 'Consultoría TI - Nssec')
 
 @section('content')
 <div class="overflow-x-hidden">

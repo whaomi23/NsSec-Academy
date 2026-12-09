@@ -72,7 +72,7 @@ async function mostrarVideo(subnivelId, content, tipo = 'iframe') {
     let badgeText = '';
     let badgeIcon = '';
 
-    switch(tipo) {
+    switch (tipo) {
         case 'iframe':
             // Si es iframe, usar el contenido directamente
             embedContent = content;
@@ -228,20 +228,20 @@ async function mostrarVideo(subnivelId, content, tipo = 'iframe') {
                 // Protección contra descarga
                 const videoContainer = document.getElementById(`${window.pendingVideoId}-container`);
                 if (videoContainer) {
-                    videoContainer.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-                    videoContainer.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
-                    videoContainer.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
+                    videoContainer.addEventListener('contextmenu', function (e) { e.preventDefault(); return false; });
+                    videoContainer.addEventListener('dragstart', function (e) { e.preventDefault(); return false; });
+                    videoContainer.addEventListener('selectstart', function (e) { e.preventDefault(); return false; });
                 }
                 if (videoElement) {
-                    videoElement.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-                    videoElement.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
-                    videoElement.addEventListener('keydown', function(e) {
+                    videoElement.addEventListener('contextmenu', function (e) { e.preventDefault(); return false; });
+                    videoElement.addEventListener('dragstart', function (e) { e.preventDefault(); return false; });
+                    videoElement.addEventListener('keydown', function (e) {
                         if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); return false; }
                     });
                 }
 
                 // Eventos del reproductor
-                window.currentVideoPlayer.ready(function() {
+                window.currentVideoPlayer.ready(function () {
                     console.log('Video.js inicializado correctamente');
 
                     // Ocultar indicador de carga
@@ -260,7 +260,7 @@ async function mostrarVideo(subnivelId, content, tipo = 'iframe') {
                 });
 
                 // Manejo de errores
-                window.currentVideoPlayer.on('error', function() {
+                window.currentVideoPlayer.on('error', function () {
                     const error = this.error();
                     if (error) {
                         console.error('Error en el video:', error);
@@ -278,28 +278,28 @@ async function mostrarVideo(subnivelId, content, tipo = 'iframe') {
                 });
 
                 // Mostrar indicador de carga mientras se carga el video
-                window.currentVideoPlayer.on('loadstart', function() {
+                window.currentVideoPlayer.on('loadstart', function () {
                     if (loadingIndicator) {
                         loadingIndicator.style.display = 'flex';
                     }
                 });
 
                 // Ocultar indicador cuando el video está listo
-                window.currentVideoPlayer.on('canplay', function() {
+                window.currentVideoPlayer.on('canplay', function () {
                     if (loadingIndicator) {
                         loadingIndicator.style.display = 'none';
                     }
                 });
 
                 // Ocultar indicador cuando hay suficiente buffer
-                window.currentVideoPlayer.on('canplaythrough', function() {
+                window.currentVideoPlayer.on('canplaythrough', function () {
                     if (loadingIndicator) {
                         loadingIndicator.style.display = 'none';
                     }
                 });
 
                 // Mostrar indicador cuando está cargando
-                window.currentVideoPlayer.on('waiting', function() {
+                window.currentVideoPlayer.on('waiting', function () {
                     if (loadingIndicator) {
                         loadingIndicator.style.display = 'flex';
                         loadingIndicator.querySelector('p').textContent = 'Buffering...';
@@ -307,7 +307,7 @@ async function mostrarVideo(subnivelId, content, tipo = 'iframe') {
                 });
 
                 // Atajos de teclado mejorados
-                window.currentVideoPlayer.on('keydown', function(event) {
+                window.currentVideoPlayer.on('keydown', function (event) {
                     const player = this;
 
                     // Espacio: Play/Pause
@@ -503,7 +503,7 @@ function initFilmstripThumbnails(player) {
                             // Restaurar tiempo original solo si no está reproduciendo
                             if (wasPlaying) {
                                 video.currentTime = currentTime;
-                                video.play().catch(() => {});
+                                video.play().catch(() => { });
                             } else {
                                 video.currentTime = currentTime;
                             }
@@ -514,7 +514,7 @@ function initFilmstripThumbnails(player) {
                     delete thumbnailCache[time + '_loading'];
                     if (wasPlaying) {
                         video.currentTime = currentTime;
-                        video.play().catch(() => {});
+                        video.play().catch(() => { });
                     } else {
                         video.currentTime = currentTime;
                     }
@@ -555,7 +555,7 @@ function initFilmstripThumbnails(player) {
     }
 
     // Mostrar miniatura al pasar el mouse sobre la barra de progreso
-    progressBar.addEventListener('mousemove', function(e) {
+    progressBar.addEventListener('mousemove', function (e) {
         if (!player.duration()) return;
 
         const rect = progressBar.getBoundingClientRect();
@@ -588,12 +588,12 @@ function initFilmstripThumbnails(player) {
     });
 
     // Ocultar miniatura al salir del mouse
-    progressBar.addEventListener('mouseleave', function() {
+    progressBar.addEventListener('mouseleave', function () {
         thumbnailContainer.style.display = 'none';
     });
 
     // Ocultar miniatura al hacer click
-    progressBar.addEventListener('click', function() {
+    progressBar.addEventListener('click', function () {
         setTimeout(() => {
             thumbnailContainer.style.display = 'none';
         }, 200);
@@ -613,7 +613,7 @@ function initFilmstripThumbnails(player) {
     }
 
     // Pre-generar algunas miniaturas cuando el video esté listo
-    player.on('loadedmetadata', function() {
+    player.on('loadedmetadata', function () {
         const duration = player.duration();
         if (!duration) return;
 
@@ -719,23 +719,23 @@ function iconoPorExtension(extUpper) {
     const map = {
         pdf: { icon: 'picture_as_pdf', color: 'text-red-600 dark:text-red-400' },
         doc: { icon: 'description', color: 'text-blue-600 dark:text-blue-400' },
-        docx:{ icon: 'description', color: 'text-blue-600 dark:text-blue-400' },
+        docx: { icon: 'description', color: 'text-blue-600 dark:text-blue-400' },
         ppt: { icon: 'slideshow', color: 'text-orange-600 dark:text-orange-400' },
-        pptx:{ icon: 'slideshow', color: 'text-orange-600 dark:text-orange-400' },
+        pptx: { icon: 'slideshow', color: 'text-orange-600 dark:text-orange-400' },
         xls: { icon: 'table_chart', color: 'text-green-600 dark:text-green-400' },
-        xlsx:{ icon: 'table_chart', color: 'text-green-600 dark:text-green-400' },
+        xlsx: { icon: 'table_chart', color: 'text-green-600 dark:text-green-400' },
         zip: { icon: 'folder_zip', color: 'text-purple-600 dark:text-purple-300' },
         rar: { icon: 'folder_zip', color: 'text-purple-600 dark:text-purple-300' },
         txt: { icon: 'text_snippet', color: 'text-gray-600 dark:text-gray-300' },
         jpg: { icon: 'image', color: 'text-pink-600 dark:text-pink-400' },
-        jpeg:{ icon: 'image', color: 'text-pink-600 dark:text-pink-400' },
+        jpeg: { icon: 'image', color: 'text-pink-600 dark:text-pink-400' },
         png: { icon: 'image', color: 'text-pink-600 dark:text-pink-400' },
         gif: { icon: 'image', color: 'text-pink-600 dark:text-pink-400' },
         mp4: { icon: 'video_file', color: 'text-indigo-600 dark:text-indigo-400' },
         avi: { icon: 'video_file', color: 'text-indigo-600 dark:text-indigo-400' },
         mov: { icon: 'video_file', color: 'text-indigo-600 dark:text-indigo-400' },
         wmv: { icon: 'video_file', color: 'text-indigo-600 dark:text-indigo-400' },
-        webm:{ icon: 'video_file', color: 'text-indigo-600 dark:text-indigo-400' },
+        webm: { icon: 'video_file', color: 'text-indigo-600 dark:text-indigo-400' },
         mp3: { icon: 'audio_file', color: 'text-teal-600 dark:text-teal-400' },
         wav: { icon: 'audio_file', color: 'text-teal-600 dark:text-teal-400' },
         ogg: { icon: 'audio_file', color: 'text-teal-600 dark:text-teal-400' },
@@ -817,11 +817,10 @@ function verRecurso(pathRecurso) {
 // Función para mostrar notificaciones
 function mostrarNotificacion(mensaje, tipo = 'info') {
     const notification = document.createElement('div');
-    notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
-        tipo === 'success' ? 'bg-green-500 text-white' :
+    notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${tipo === 'success' ? 'bg-green-500 text-white' :
         tipo === 'error' ? 'bg-red-500 text-white' :
-        'bg-blue-500 text-white'
-    }`;
+            'bg-blue-500 text-white'
+        }`;
     notification.innerHTML = `
         <div class="flex items-center">
             <span class="material-icons mr-2">${tipo === 'success' ? 'check_circle' : tipo === 'error' ? 'error' : 'info'}</span>
@@ -837,7 +836,7 @@ function mostrarNotificacion(mensaje, tipo = 'info') {
 }
 
 // Cerrar modal al hacer click fuera
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
     const modal = document.getElementById('contenidoModal');
     if (event.target === modal) {
         cerrarModal();
@@ -1022,18 +1021,18 @@ function renderComentarioPrincipal(c) {
 function renderComentarioHijo(ch, padre, usuarioPadreNombre) {
     const chNombre = (ch.usuario?.name || ch.usuario?.nombre || 'Usuario');
     const chIni = (chNombre || 'U').toString().trim().charAt(0).toUpperCase();
-    const esCreador = Number(ch.usuario_id) === Number({{ $curso->creador_id ?? 'null' }});
-    const chFecha = new Date(ch.created_at).toLocaleString('es-MX', { hour12: false });
-    const esAutor = Number(window.currentUserId) === Number(ch.usuario_id);
-    return `
+    const esCreador = Number(ch.usuario_id) === Number({{ $curso-> creador_id ?? 'null' }});
+const chFecha = new Date(ch.created_at).toLocaleString('es-MX', { hour12: false });
+const esAutor = Number(window.currentUserId) === Number(ch.usuario_id);
+return `
     <div class="ml-13 pl-4 mt-3 border-l-2 ${esCreador ? 'border-emerald-500' : 'border-gray-700'}" data-comentario-id="${ch.id}">
         <div class="flex items-start space-x-3">
             <div class="flex-shrink-0">
                 ${esCreador
-                    ? (window.creadorAvatarUrl
-                        ? `<div class="relative shrink-0 w-8 h-8 rounded-full overflow-hidden shadow-lg"><img src="${window.creadorAvatarUrl}" alt="Creador" class="w-8 h-8 rounded-full object-cover"/><div class="absolute -inset-[1px] rounded-full ring-2 ring-white/40 dark:ring-slate-900/40"></div></div>`
-                        : `<div class="relative shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-600 text-white flex items-center justify-center text-[10px] font-bold shadow-lg">${escapeHtml(window.creadorIniciales || 'SL')}<div class="absolute -inset-[1px] rounded-full ring-2 ring-white/40 dark:ring-slate-900/40"></div></div>`)
-                    : `<div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs">${escapeHtml(chIni)}</div>`}
+        ? (window.creadorAvatarUrl
+            ? `<div class="relative shrink-0 w-8 h-8 rounded-full overflow-hidden shadow-lg"><img src="${window.creadorAvatarUrl}" alt="Creador" class="w-8 h-8 rounded-full object-cover"/><div class="absolute -inset-[1px] rounded-full ring-2 ring-white/40 dark:ring-slate-900/40"></div></div>`
+            : `<div class="relative shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-600 text-white flex items-center justify-center text-[10px] font-bold shadow-lg">${escapeHtml(window.creadorIniciales || 'SL')}<div class="absolute -inset-[1px] rounded-full ring-2 ring-white/40 dark:ring-slate-900/40"></div></div>`)
+        : `<div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs">${escapeHtml(chIni)}</div>`}
             </div>
             <div class="flex-1">
                 <div class="flex items-center justify-between mb-1">
@@ -1097,7 +1096,7 @@ function inicializarSeleccionMultiple() {
     }
 
     // Seleccionar/deseleccionar todos
-    selectAllCheckbox.addEventListener('change', function() {
+    selectAllCheckbox.addEventListener('change', function () {
         const allCheckboxes = document.querySelectorAll('.comment-checkbox');
         allCheckboxes.forEach(checkbox => {
             checkbox.checked = this.checked;
@@ -1106,7 +1105,7 @@ function inicializarSeleccionMultiple() {
     });
 
     // Limpiar selección
-    clearSelectionBtn.addEventListener('click', function() {
+    clearSelectionBtn.addEventListener('click', function () {
         const allCheckboxes = document.querySelectorAll('.comment-checkbox');
         allCheckboxes.forEach(checkbox => {
             checkbox.checked = false;
@@ -1115,7 +1114,7 @@ function inicializarSeleccionMultiple() {
     });
 
     // Eliminar comentarios seleccionados
-    deleteSelectedBtn.addEventListener('click', async function() {
+    deleteSelectedBtn.addEventListener('click', async function () {
         if (this.disabled) return;
 
         const selected = document.querySelectorAll('.comment-checkbox:checked');
@@ -1156,7 +1155,7 @@ function inicializarSeleccionMultiple() {
     });
 
     // Escuchar cambios en checkboxes individuales
-    document.addEventListener('change', function(e) {
+    document.addEventListener('change', function (e) {
         if (e.target.classList.contains('comment-checkbox')) {
             updateSelectedCount();
         }
@@ -1327,11 +1326,11 @@ function escapeHtml(str) {
 }
 
 // Opcional: Expandir el primer nivel por defecto
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Mantener todos los niveles cerrados por defecto.
     // Generar thumbnails para mini players (YouTube) y fallback genérico
     const minis = document.querySelectorAll('.mini-thumb');
-    minis.forEach(async function(mini){
+    minis.forEach(async function (mini) {
         const parent = mini.parentElement;
         const tipo = parent.getAttribute('data-tipo');
         const url = parent.getAttribute('data-url');
@@ -1374,7 +1373,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         }
                     });
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     });
 
@@ -1382,7 +1381,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const typingEl = document.getElementById('typingWelcome');
     const cursorEl = document.getElementById('typingCursor');
     if (typingEl) {
-        const fullText = 'Bienvenido a la sección de SoftlinkIA / Academy';
+        const fullText = 'Bienvenido a la sección de Nssec / Academy';
         let idx = 0;
         const speed = 45; // ms por carácter
         const type = () => {
@@ -1401,7 +1400,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Manejar formulario de nueva pregunta
     const preguntaForm = document.getElementById('nuevaPreguntaForm');
     if (preguntaForm) {
-        preguntaForm.addEventListener('submit', async function(e) {
+        preguntaForm.addEventListener('submit', async function (e) {
             e.preventDefault();
             const nivelSelect = this.querySelector('#nivelSelect');
             const nivelVal = nivelSelect ? (nivelSelect.value || '') : '';
@@ -1468,16 +1467,17 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Cargar comentarios existentes
-    window.currentUserId = {{ auth()->id() }};
-    window.currentUserName = @json(Auth::user()->name ?? Auth::user()->nombre ?? 'Estudiante');
-    window.creadorAvatarUrl = @json($curso->creador_avatar_url ?? null);
-    window.creadorIniciales = @json($creadorIniciales ?? 'SL');
+    window.currentUserId = {{ auth() -> id() }
+};
+window.currentUserName = @json(Auth:: user() -> name ?? Auth:: user() -> nombre ?? 'Estudiante');
+window.creadorAvatarUrl = @json($curso -> creador_avatar_url ?? null);
+window.creadorIniciales = @json($creadorIniciales ?? 'SL');
 
-    // Inicializar event listeners de comentarios (solo una vez)
-    wireEventosComentarios();
+// Inicializar event listeners de comentarios (solo una vez)
+wireEventosComentarios();
 
-    cargarComentarios();
-});nn// ===== SISTEMA DE PROGRESO DE LECCIONES =====
+cargarComentarios();
+}); nn// ===== SISTEMA DE PROGRESO DE LECCIONES =====
 
 // Estado global para tracking de progreso
 window.progresoLecciones = {
@@ -1600,7 +1600,7 @@ function actualizarBotonCompletar(subnivelId, estaCompletado) {
 async function cargarEstadosProgreso() {
     try {
         // Obtener todos los subniveles del curso
-        const subniveles = @json($curso->getAllSubniveles()->pluck('id'));
+        const subniveles = @json($curso -> getAllSubniveles() -> pluck('id'));
 
         if (subniveles.length === 0) return;
 
@@ -1666,11 +1666,10 @@ async function actualizarProgresoEnTiempoReal() {
 function mostrarNotificacion(mensaje, tipo = 'info') {
     // Crear elemento de notificación
     const notification = document.createElement('div');
-    notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full ${
-        tipo === 'success' ? 'bg-green-500 text-white' :
+    notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full ${tipo === 'success' ? 'bg-green-500 text-white' :
         tipo === 'error' ? 'bg-red-500 text-white' :
-        'bg-blue-500 text-white'
-    }`;
+            'bg-blue-500 text-white'
+        }`;
     notification.textContent = mensaje;
 
     document.body.appendChild(notification);
@@ -1783,32 +1782,32 @@ async function generarCertificado() {
                 'Accept': 'application/json'
             },
             body: JSON.stringify({
-                curso_id: {{ $curso->id }}
+                curso_id: {{ $curso-> id }}
             })
         });
 
-        const data = await response.json();
+const data = await response.json();
 
-        if (response.ok) {
-            mostrarNotificacion(data.message || 'Certificado generado exitosamente', 'success');
-            // Recargar la página para mostrar el certificado
-            setTimeout(() => {
-                window.location.reload();
-            }, 1500);
-        } else {
-            mostrarNotificacion(data.message || 'Error al generar el certificado', 'error');
-        }
+if (response.ok) {
+    mostrarNotificacion(data.message || 'Certificado generado exitosamente', 'success');
+    // Recargar la página para mostrar el certificado
+    setTimeout(() => {
+        window.location.reload();
+    }, 1500);
+} else {
+    mostrarNotificacion(data.message || 'Error al generar el certificado', 'error');
+}
     } catch (error) {
-        console.error('Error:', error);
-        mostrarNotificacion('Error de conexión', 'error');
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-    }
+    console.error('Error:', error);
+    mostrarNotificacion('Error de conexión', 'error');
+} finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+}
 }
 
 // Inicializar cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     cargarEstadosProgreso();
 
     // Verificar elegibilidad del certificado después de un breve delay
@@ -2235,19 +2234,19 @@ async function verificarDesbloqueos() {
 }
 
 // Cerrar modal al hacer click fuera
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
     const cuestionarioModal = document.getElementById('cuestionarioModal');
     if (event.target === cuestionarioModal) {
         cerrarCuestionarioModal();
     }
-});nndocument.addEventListener('contextmenu', function(e) {
+}); nndocument.addEventListener('contextmenu', function (e) {
     if (e.target.tagName === 'VIDEO' || e.target.closest('video') || e.target.closest('.video-js')) {
         e.preventDefault();
         return false;
     }
 });
 
-document.addEventListener('dragstart', function(e) {
+document.addEventListener('dragstart', function (e) {
     if (e.target.tagName === 'VIDEO' || e.target.closest('video') || e.target.closest('.video-js')) {
         e.preventDefault();
         return false;
@@ -2255,7 +2254,7 @@ document.addEventListener('dragstart', function(e) {
 });
 
 // Prevenir atajos de teclado para guardar
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
     if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')) {
         if (e.target.tagName === 'VIDEO' || e.target.closest('video') || e.target.closest('.video-js')) {
             e.preventDefault();

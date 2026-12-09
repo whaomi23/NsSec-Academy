@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'KIBI - Solución de Inteligencia de Negocios - SoftLinkIA')
+@section('title', 'KIBI - Solución de Inteligencia de Negocios - Nssec')
 
 @section('content')
     <!-- Hero Section -->

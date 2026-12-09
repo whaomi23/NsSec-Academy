@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $curso->titulo . ' - SoftLinkIA')
+@section('title', $curso->titulo . ' - Nssec')
 
 @php
     // Obtener el primer subnivel con video para mostrar por defecto
@@ -2101,7 +2101,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const typingEl = document.getElementById('typingWelcome');
     const cursorEl = document.getElementById('typingCursor');
     if (typingEl) {
-        const fullText = 'Bienvenido a la sección de SoftlinkIA / Academy';
+        const fullText = 'Bienvenido a la sección de Nssec / Academy';
         let idx = 0;
         const speed = 45; // ms por carácter
         const type = () => {

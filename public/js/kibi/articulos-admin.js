@@ -9,15 +9,15 @@
 function previewImage(input, previewId) {
     const preview = document.getElementById(previewId);
     const previewImg = preview.querySelector('img');
-    
+
     if (input.files && input.files[0]) {
         const reader = new FileReader();
-        
-        reader.onload = function(e) {
+
+        reader.onload = function (e) {
             previewImg.src = e.target.result;
             preview.classList.remove('hidden');
         };
-        
+
         reader.readAsDataURL(input.files[0]);
     } else {
         preview.classList.add('hidden');
@@ -28,13 +28,13 @@ function previewImage(input, previewId) {
 function removeBannerPreview(previewId, inputId) {
     const preview = document.getElementById(previewId);
     const input = document.getElementById(inputId);
-    
+
     // Ocultar la previsualización
     preview.classList.add('hidden');
-    
+
     // Limpiar el input de archivo
     input.value = '';
-    
+
     // Si es el modal de editar, mostrar la opción de eliminar imagen existente
     if (previewId === 'edit_banner_preview') {
         const removeOption = document.getElementById('edit_remove_banner_option');
@@ -48,18 +48,18 @@ function removeBannerPreview(previewId, inputId) {
 function openCreateModal() {
     const modal = document.getElementById('createModal');
     const modalContent = document.getElementById('createModalContent');
-    
+
     // Prevenir múltiples aperturas
     if (!modal.classList.contains('hidden')) return;
-    
+
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    
+
     // Animar entrada
     setTimeout(() => {
         modalContent.classList.remove('scale-95', 'opacity-0');
         modalContent.classList.add('scale-100', 'opacity-100');
-        
+
         // Inicializar Summernote después de que el modal esté visible
         setTimeout(() => {
             if (window.SummernoteManager) {
@@ -74,21 +74,21 @@ function openCreateModal() {
 function closeCreateModal() {
     const modal = document.getElementById('createModal');
     const modalContent = document.getElementById('createModalContent');
-    
+
     // Animar salida
     modalContent.classList.remove('scale-100', 'opacity-100');
     modalContent.classList.add('scale-95', 'opacity-0');
-    
+
     setTimeout(() => {
         modal.classList.add('hidden');
         document.body.style.overflow = 'auto';
         document.getElementById('createForm').reset();
-        
+
         // Limpiar Summernote
         if (window.SummernoteManager) {
             window.SummernoteManager.destroyCreateEditor();
         }
-        
+
         // Limpiar previsualizaciones
         const createBannerPreview = document.getElementById('create_banner_preview');
         if (createBannerPreview) {
@@ -101,22 +101,22 @@ function closeCreateModal() {
 function openEditModal(articleSlug) {
     const modal = document.getElementById('editModal');
     const modalContent = document.getElementById('editModalContent');
-    
+
     // Prevenir múltiples aperturas
     if (!modal.classList.contains('hidden')) return;
-    
+
     // Mostrar loading en el botón
     const button = event.target.closest('button');
     if (button) {
         setButtonLoading(button, true, 'Cargando...');
     }
-    
+
     // Obtener datos del artículo - RUTAS KIBI
     const baseUrl = '/kibi/articulos';
     const editUrl = `${baseUrl}/${articleSlug}/edit`;
-    
+
     console.log('Solicitando datos del artículo:', editUrl);
-    
+
     fetch(editUrl, {
         headers: {
             'X-Requested-With': 'XMLHttpRequest',
@@ -136,21 +136,21 @@ function openEditModal(articleSlug) {
         })
         .then(data => {
             console.log('Datos recibidos del servidor:', data);
-            
+
             // Verificar si la respuesta tiene la estructura correcta
             const articulo = data.articulo || data;
-            
+
             // Llenar el formulario con los datos
             console.log('Llenando formulario con datos:', articulo);
-            
+
             document.getElementById('edit_titulo').value = articulo.titulo || '';
             document.getElementById('edit_subtitulo').value = articulo.subtitulo || '';
             document.getElementById('edit_nivel_dificultad').value = articulo.nivel_dificultad || '';
             document.getElementById('edit_status').value = articulo.status || '';
             document.getElementById('edit_url_imagen_banner').value = articulo.url_imagen_banner || '';
-            
+
             console.log('Formulario llenado correctamente');
-            
+
             // Mostrar imagen banner existente si la hay
             if (articulo.url_imagen) {
                 const preview = document.getElementById('edit_banner_preview');
@@ -167,29 +167,29 @@ function openEditModal(articleSlug) {
                     preview.classList.add('hidden');
                 }
             }
-            
+
             // Configurar el formulario
             document.getElementById('editForm').action = `${baseUrl}/${articleSlug}`;
-            
+
             // Mostrar el modal con animación
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
-            
+
             setTimeout(() => {
                 modalContent.classList.remove('scale-95', 'opacity-0');
                 modalContent.classList.add('scale-100', 'opacity-100');
-                
+
                 // Establecer categorías usando el nuevo sistema de chips
                 setTimeout(() => {
                     const categorias = data.categorias || (articulo.categoria ? articulo.categoria.split(',').map(c => c.trim()) : []);
                     console.log('Categorías a establecer:', categorias);
-                    
+
                     // Usar el nuevo sistema de chips para establecer categorías
                     if (typeof window.setSelectedCategories_edit === 'function') {
                         window.setSelectedCategories_edit(categorias);
                     }
                 }, 150);
-                
+
                 // Inicializar Summernote después de que el modal esté visible
                 setTimeout(() => {
                     if (window.SummernoteManager) {
@@ -215,33 +215,33 @@ function openEditModal(articleSlug) {
 function closeEditModal() {
     const modal = document.getElementById('editModal');
     const modalContent = document.getElementById('editModalContent');
-    
+
     // Animar salida
     modalContent.classList.remove('scale-100', 'opacity-100');
     modalContent.classList.add('scale-95', 'opacity-0');
-    
+
     setTimeout(() => {
         modal.classList.add('hidden');
         document.body.style.overflow = 'auto';
         document.getElementById('editForm').reset();
-        
+
         // Limpiar Summernote
         if (window.SummernoteManager) {
             window.SummernoteManager.destroyEditEditor();
         }
-        
+
         // Limpiar previsualizaciones
         const editBannerPreview = document.getElementById('edit_banner_preview');
         if (editBannerPreview) {
             editBannerPreview.classList.add('hidden');
         }
-        
+
         // Ocultar opción de eliminar imagen banner
         const editRemoveBannerOption = document.getElementById('edit_remove_banner_option');
         if (editRemoveBannerOption) {
             editRemoveBannerOption.classList.add('hidden');
         }
-        
+
         // Limpiar categorías seleccionadas usando el nuevo sistema
         if (window.setSelectedCategories_edit) {
             window.setSelectedCategories_edit([]);
@@ -253,19 +253,19 @@ function closeEditModal() {
 function openDeleteModal(articleSlug, articleTitle) {
     const modal = document.getElementById('deleteModal');
     const modalContent = document.getElementById('deleteModalContent');
-    
+
     // Prevenir múltiples aperturas
     if (!modal.classList.contains('hidden')) return;
-    
+
     // RUTAS KIBI
     const baseUrl = '/kibi/articulos';
-    
+
     document.getElementById('deleteArticleTitle').textContent = articleTitle;
     document.getElementById('deleteForm').action = `${baseUrl}/${articleSlug}`;
-    
+
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    
+
     // Animar entrada
     setTimeout(() => {
         modalContent.classList.remove('scale-90', 'opacity-0');
@@ -276,11 +276,11 @@ function openDeleteModal(articleSlug, articleTitle) {
 function closeDeleteModal() {
     const modal = document.getElementById('deleteModal');
     const modalContent = document.getElementById('deleteModalContent');
-    
+
     // Animar salida
     modalContent.classList.remove('scale-100', 'opacity-100');
     modalContent.classList.add('scale-90', 'opacity-0');
-    
+
     setTimeout(() => {
         modal.classList.add('hidden');
         document.body.style.overflow = 'auto';
@@ -288,11 +288,11 @@ function closeDeleteModal() {
 }
 
 // Cerrar modales al hacer clic fuera de ellos
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
     const createModal = document.getElementById('createModal');
     const editModal = document.getElementById('editModal');
     const deleteModal = document.getElementById('deleteModal');
-    
+
     if (event.target === createModal) {
         closeCreateModal();
     }
@@ -305,7 +305,7 @@ document.addEventListener('click', function(event) {
 });
 
 // Cerrar modales con la tecla Escape
-document.addEventListener('keydown', function(event) {
+document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
         closeCreateModal();
         closeEditModal();
@@ -317,15 +317,15 @@ document.addEventListener('keydown', function(event) {
 function previewImage(input, previewId) {
     const preview = document.getElementById(previewId);
     const previewImg = preview.querySelector('img');
-    
+
     if (input.files && input.files[0]) {
         const reader = new FileReader();
-        
-        reader.onload = function(e) {
+
+        reader.onload = function (e) {
             previewImg.src = e.target.result;
             preview.classList.remove('hidden');
         };
-        
+
         reader.readAsDataURL(input.files[0]);
     } else {
         preview.classList.add('hidden');
@@ -337,13 +337,13 @@ function previewImage(input, previewId) {
 function removeBannerPreview(previewId, inputId) {
     const preview = document.getElementById(previewId);
     const input = document.getElementById(inputId);
-    
+
     // Ocultar la previsualización
     preview.classList.add('hidden');
-    
+
     // Limpiar el input de archivo
     input.value = '';
-    
+
     // Si es el modal de editar, mostrar la opción de eliminar imagen existente
     if (previewId === 'edit_banner_preview') {
         const removeOption = document.getElementById('edit_remove_banner_option');
@@ -356,7 +356,7 @@ function removeBannerPreview(previewId, inputId) {
 function setButtonLoading(button, isLoading, loadingText = 'Cargando...') {
     const buttonText = button.querySelector('.button-text');
     const icon = button.querySelector('.material-icons');
-    
+
     if (isLoading) {
         button.disabled = true;
         button.dataset.loading = 'true';
@@ -385,7 +385,7 @@ function showNotification(message, type = 'success') {
     const icon = type === 'success' ? 'success' : 'error';
     const title = type === 'success' ? 'Éxito' : 'Error';
     const confirmButtonColor = type === 'success' ? '#10b981' : '#ef4444';
-    
+
     Swal.fire({
         icon: icon,
         title: title,
@@ -407,30 +407,30 @@ function showNotification(message, type = 'success') {
 function createArticleCard(article) {
     // RUTAS KIBI
     const baseUrl = '/kibi/articulos';
-    
-    const cardImg = article.url_imagen 
+
+    const cardImg = article.url_imagen
         ? `/storage/${article.url_imagen}`
         : (article.url_imagen_banner || (article.imagenes && article.imagenes.length > 0 ? `/storage/${article.imagenes[0].ruta_imagen}` : null));
-    
-    const statusClass = article.status === 'publicado' 
+
+    const statusClass = article.status === 'publicado'
         ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-        : article.status === 'borrador' 
-        ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-        : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
-    
+        : article.status === 'borrador'
+            ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+            : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
+
     const autorName = `${article.autor.name} ${article.autor.apellido_paterno} ${article.autor.apellido_materno}`;
     const imageCount = article.imagenes ? article.imagenes.length : 0;
     const createdDate = new Date(article.created_at).toLocaleDateString('es-ES');
-    
+
     return `
         <div class="group relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-200/50 dark:border-slate-700/50 hover:border-blue-300/50 dark:hover:border-blue-600/50 hover:-translate-y-2">
             <div class="relative h-56 bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
-                ${cardImg 
-                    ? `<img src="${cardImg}" alt="${article.titulo}" class="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105">`
-                    : `<div class="w-full h-full bg-gradient-to-br from-blue-500 via-purple-600 to-pink-600 flex items-center justify-center">
+                ${cardImg
+            ? `<img src="${cardImg}" alt="${article.titulo}" class="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105">`
+            : `<div class="w-full h-full bg-gradient-to-br from-blue-500 via-purple-600 to-pink-600 flex items-center justify-center">
                         <span class="material-icons text-white text-6xl opacity-80">article</span>
                     </div>`
-                }
+        }
                 <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
             <div class="p-6">
@@ -494,7 +494,7 @@ function updateArticulosGrid() {
         console.warn('No se encontró el elemento #articlesGrid');
         return;
     }
-    
+
     // Mostrar loading
     articulosGrid.innerHTML = `
         <div class="col-span-full flex justify-center items-center py-20">
@@ -512,7 +512,7 @@ function updateArticulosGrid() {
 
     // Obtener la URL actual para mantener filtros
     const currentUrl = window.location.pathname + window.location.search;
-    
+
     // Realizar petición AJAX para obtener el grid actualizado
     fetch(currentUrl, {
         method: 'GET',
@@ -524,17 +524,17 @@ function updateArticulosGrid() {
     })
         .then(response => response.text())
         .then(html => {
-        // Crear un elemento temporal para parsear el HTML
+            // Crear un elemento temporal para parsear el HTML
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = html;
-        
-        // Extraer el grid de artículos
+
+            // Extraer el grid de artículos
             const newGrid = tempDiv.querySelector('#articlesGrid');
             if (newGrid) {
-            articulosGrid.innerHTML = newGrid.innerHTML;
-        } else {
-            console.warn('No se encontró el grid en la respuesta del servidor');
-            articulosGrid.innerHTML = `
+                articulosGrid.innerHTML = newGrid.innerHTML;
+            } else {
+                console.warn('No se encontró el grid en la respuesta del servidor');
+                articulosGrid.innerHTML = `
                 <div class="col-span-full">
                     <div class="text-center py-20">
                         <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 rounded-3xl mb-6">
@@ -545,33 +545,33 @@ function updateArticulosGrid() {
                     </div>
                 </div>
             `;
-        }
-        
-        // Actualizar contadores
-        updateCounters(tempDiv);
-        
-        // Actualizar paginación si existe
-        const paginationContainer = document.querySelector('.mt-12.flex.justify-center');
-        const newPagination = tempDiv.querySelector('.mt-12.flex.justify-center');
-        if (paginationContainer && newPagination) {
-            paginationContainer.innerHTML = newPagination.innerHTML;
-        } else if (paginationContainer) {
-            paginationContainer.style.display = 'none';
-        }
-        
-        // Re-inicializar event listeners para los nuevos elementos
-        initializeNewGridElements();
-        
-        // Mostrar animación de éxito
-        showSuccessAnimation();
-        
-    })
-    .catch(error => {
-        console.error('Error al actualizar el grid:', error);
-        showNotification('Error al actualizar la lista de artículos', 'error');
-        
-        // Restaurar contenido original en caso de error
-        articulosGrid.innerHTML = `
+            }
+
+            // Actualizar contadores
+            updateCounters(tempDiv);
+
+            // Actualizar paginación si existe
+            const paginationContainer = document.querySelector('.mt-12.flex.justify-center');
+            const newPagination = tempDiv.querySelector('.mt-12.flex.justify-center');
+            if (paginationContainer && newPagination) {
+                paginationContainer.innerHTML = newPagination.innerHTML;
+            } else if (paginationContainer) {
+                paginationContainer.style.display = 'none';
+            }
+
+            // Re-inicializar event listeners para los nuevos elementos
+            initializeNewGridElements();
+
+            // Mostrar animación de éxito
+            showSuccessAnimation();
+
+        })
+        .catch(error => {
+            console.error('Error al actualizar el grid:', error);
+            showNotification('Error al actualizar la lista de artículos', 'error');
+
+            // Restaurar contenido original en caso de error
+            articulosGrid.innerHTML = `
             <div class="col-span-full">
                 <div class="text-center py-20">
                     <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 rounded-3xl mb-6">
@@ -587,7 +587,7 @@ function updateArticulosGrid() {
                 </div>
             </div>
         `;
-    });
+        });
 }
 
 // Función para inicializar event listeners en elementos nuevos del grid
@@ -600,7 +600,7 @@ function initializeNewGridElements() {
         // Agregar nuevo listener
         button.addEventListener('click', handleEditClick);
     });
-    
+
     // Re-inicializar event listeners para botones de eliminar
     const deleteButtons = document.querySelectorAll('button[onclick^="openDeleteModal"]');
     deleteButtons.forEach(button => {
@@ -632,10 +632,10 @@ function handleDeleteClick(event) {
 function showSuccessAnimation() {
     const articulosGrid = document.getElementById('articlesGrid');
     if (!articulosGrid) return;
-    
+
     // Agregar clase de animación de éxito
     articulosGrid.classList.add('animate-pulse');
-    
+
     // Remover la animación después de un tiempo
     setTimeout(() => {
         articulosGrid.classList.remove('animate-pulse');
@@ -645,14 +645,14 @@ function showSuccessAnimation() {
 // Función para manejar el envío del formulario de crear
 function submitCreateForm(event) {
     event.preventDefault();
-    
+
     const form = event.target;
     const formData = new FormData(form);
     const submitButton = form.querySelector('button[type="submit"]');
-    
+
     // Prevenir múltiples envíos
     if (submitButton.disabled) return;
-    
+
     // Obtener contenido del editor
     let content = '';
     if (window.SummernoteManager) {
@@ -661,13 +661,13 @@ function submitCreateForm(event) {
     } else {
         console.warn('SummernoteManager no está disponible');
     }
-    
+
     formData.set('contenido', content);
 
-    
+
     // Obtener categorías seleccionadas
     const selectedCategories = getSelectedCategories_create();
-    
+
     // Si no hay categorías seleccionadas, intentar obtener las categorías de los checkboxes marcados
     if (selectedCategories.length === 0) {
         // Verificar si hay checkboxes marcados que no se están detectando
@@ -687,12 +687,12 @@ function submitCreateForm(event) {
             return;
         }
     }
-    
+
     // Agregar categorías al FormData
     selectedCategories.forEach(category => {
         formData.append('categorias[]', category);
     });
-    
+
     // Mostrar loading
     submitButton.disabled = true;
     submitButton.innerHTML = `
@@ -702,7 +702,7 @@ function submitCreateForm(event) {
         </svg>
         Creando...
     `;
-    
+
     // RUTAS KIBI
     fetch('/kibi/articulos', {
         method: 'POST',
@@ -711,57 +711,57 @@ function submitCreateForm(event) {
             'X-Requested-With': 'XMLHttpRequest'
         }
     })
-    .then(response => {
-        if (response.ok) {
-            return response.json();
-        }
-        // Intentar obtener el mensaje de error del servidor
-        return response.json().then(errorData => {
-            throw new Error(errorData.message || 'Error en la respuesta del servidor');
-        }).catch(() => {
-            throw new Error(`Error ${response.status}: ${response.statusText}`);
-        });
-    })
-    .then(data => {
-        if (data.success) {
-            showNotification(data.message || 'Operación realizada con éxito', 'success');
-            
-            // Cerrar modal correspondiente
-            closeCreateModal();
-            
-            // Actualizar grid dinámicamente en lugar de recargar página
-            setTimeout(() => {
-                updateArticulosGrid();
-            }, 800);
-        } else {
-            throw new Error(data.message || 'Error en la operación');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification(error.message || 'Error al procesar la solicitud', 'error');
-    })
-    .finally(() => {
-        // Restaurar botón
-        submitButton.disabled = false;
-        submitButton.innerHTML = `
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            }
+            // Intentar obtener el mensaje de error del servidor
+            return response.json().then(errorData => {
+                throw new Error(errorData.message || 'Error en la respuesta del servidor');
+            }).catch(() => {
+                throw new Error(`Error ${response.status}: ${response.statusText}`);
+            });
+        })
+        .then(data => {
+            if (data.success) {
+                showNotification(data.message || 'Operación realizada con éxito', 'success');
+
+                // Cerrar modal correspondiente
+                closeCreateModal();
+
+                // Actualizar grid dinámicamente en lugar de recargar página
+                setTimeout(() => {
+                    updateArticulosGrid();
+                }, 800);
+            } else {
+                throw new Error(data.message || 'Error en la operación');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification(error.message || 'Error al procesar la solicitud', 'error');
+        })
+        .finally(() => {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = `
             <span class="material-icons mr-2">add</span>
             <span class="button-text">Nuevo Artículo</span>
         `;
-    });
+        });
 }
 
 // Función para manejar el envío del formulario de editar
 function submitEditForm(event) {
     event.preventDefault();
-    
+
     const form = event.target;
     const formData = new FormData(form);
     const submitButton = form.querySelector('button[type="submit"]');
-    
+
     // Prevenir múltiples envíos
     if (submitButton.disabled) return;
-    
+
     // Obtener contenido del editor
     let content = '';
     if (window.SummernoteManager) {
@@ -770,19 +770,19 @@ function submitEditForm(event) {
     } else {
         console.warn('SummernoteManager no está disponible');
     }
-    
+
     formData.set('contenido', content);
 
-    
+
     // Obtener categorías seleccionadas
     // Obtener categorías seleccionadas del nuevo sistema de chips
     let selectedCategories = [];
-    
+
     // Intentar obtener del nuevo sistema de chips
     if (typeof getSelectedCategories_edit === 'function') {
         selectedCategories = getSelectedCategories_edit();
     }
-    
+
     // Si no hay categorías seleccionadas, verificar checkboxes marcados
     if (selectedCategories.length === 0) {
         const checkboxes = document.querySelectorAll('.category-chip input[type="checkbox"]:checked');
@@ -799,12 +799,12 @@ function submitEditForm(event) {
             return;
         }
     }
-    
+
     // Agregar categorías al FormData
     selectedCategories.forEach(category => {
         formData.append('categorias[]', category);
     });
-    
+
     // Mostrar loading
     submitButton.disabled = true;
     submitButton.innerHTML = `
@@ -814,7 +814,7 @@ function submitEditForm(event) {
         </svg>
         Actualizando...
     `;
-    
+
     fetch(form.action, {
         method: 'POST',
         body: formData,
@@ -822,59 +822,59 @@ function submitEditForm(event) {
             'X-Requested-With': 'XMLHttpRequest'
         }
     })
-    .then(response => {
-        if (response.ok) {
-            return response.json();
-        }
-        // Intentar obtener el mensaje de error del servidor
-        return response.json().then(errorData => {
-            throw new Error(errorData.message || 'Error en la respuesta del servidor');
-        }).catch(() => {
-            throw new Error(`Error ${response.status}: ${response.statusText}`);
-        });
-    })
-    .then(data => {
-        console.log('Respuesta del servidor:', data);
-        if (data.success) {
-            showNotification(data.message || 'Operación realizada con éxito', 'success');
-            
-            // Cerrar modal correspondiente
-            closeEditModal();
-            
-            // Actualizar grid dinámicamente en lugar de recargar página
-            setTimeout(() => {
-                updateArticulosGrid();
-            }, 800);
-        } else {
-            throw new Error(data.message || 'Error en la operación');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification(error.message || 'Error al procesar la solicitud', 'error');
-    })
-    .finally(() => {
-        // Restaurar botón
-        submitButton.disabled = false;
-        submitButton.innerHTML = `
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            }
+            // Intentar obtener el mensaje de error del servidor
+            return response.json().then(errorData => {
+                throw new Error(errorData.message || 'Error en la respuesta del servidor');
+            }).catch(() => {
+                throw new Error(`Error ${response.status}: ${response.statusText}`);
+            });
+        })
+        .then(data => {
+            console.log('Respuesta del servidor:', data);
+            if (data.success) {
+                showNotification(data.message || 'Operación realizada con éxito', 'success');
+
+                // Cerrar modal correspondiente
+                closeEditModal();
+
+                // Actualizar grid dinámicamente en lugar de recargar página
+                setTimeout(() => {
+                    updateArticulosGrid();
+                }, 800);
+            } else {
+                throw new Error(data.message || 'Error en la operación');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification(error.message || 'Error al procesar la solicitud', 'error');
+        })
+        .finally(() => {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = `
             <span class="material-icons mr-2">save</span>
             <span class="button-text">Actualizar Artículo</span>
         `;
-    });
+        });
 }
 
 
 // Función para manejar el envío del formulario de eliminar
 function submitDeleteForm(event) {
     event.preventDefault();
-    
+
     const form = event.target;
     const formData = new FormData(form);
     const submitButton = form.querySelector('button[type="submit"]');
-    
+
     // Prevenir múltiples envíos
     if (submitButton.disabled) return;
-    
+
     // Mostrar loading
     submitButton.disabled = true;
     submitButton.innerHTML = `
@@ -884,7 +884,7 @@ function submitDeleteForm(event) {
         </svg>
         Eliminando...
     `;
-    
+
     fetch(form.action, {
         method: 'POST',
         body: formData,
@@ -892,44 +892,44 @@ function submitDeleteForm(event) {
             'X-Requested-With': 'XMLHttpRequest'
         }
     })
-    .then(response => {
-        if (response.ok) {
-            return response.json();
-        }
-        // Intentar obtener el mensaje de error del servidor
-        return response.json().then(errorData => {
-            throw new Error(errorData.message || 'Error en la respuesta del servidor');
-        }).catch(() => {
-            throw new Error(`Error ${response.status}: ${response.statusText}`);
-        });
-    })
-    .then(data => {
-        if (data.success) {
-            showNotification(data.message || 'Operación realizada con éxito', 'success');
-            
-            // Cerrar modal correspondiente
-            closeDeleteModal();
-            
-            // Actualizar grid dinámicamente en lugar de recargar página
-            setTimeout(() => {
-                updateArticulosGrid();
-            }, 800);
-        } else {
-            throw new Error(data.message || 'Error en la operación');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification(error.message || 'Error al procesar la solicitud', 'error');
-    })
-    .finally(() => {
-        // Restaurar botón
-        submitButton.disabled = false;
-        submitButton.innerHTML = `
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            }
+            // Intentar obtener el mensaje de error del servidor
+            return response.json().then(errorData => {
+                throw new Error(errorData.message || 'Error en la respuesta del servidor');
+            }).catch(() => {
+                throw new Error(`Error ${response.status}: ${response.statusText}`);
+            });
+        })
+        .then(data => {
+            if (data.success) {
+                showNotification(data.message || 'Operación realizada con éxito', 'success');
+
+                // Cerrar modal correspondiente
+                closeDeleteModal();
+
+                // Actualizar grid dinámicamente en lugar de recargar página
+                setTimeout(() => {
+                    updateArticulosGrid();
+                }, 800);
+            } else {
+                throw new Error(data.message || 'Error en la operación');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification(error.message || 'Error al procesar la solicitud', 'error');
+        })
+        .finally(() => {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = `
             <span class="material-icons mr-2">delete</span>
             <span class="button-text">Eliminar</span>
         `;
-    });
+        });
 }
 
 // Función para filtrar artículos por categoría de forma asíncrona
@@ -956,8 +956,8 @@ function filterByCategory(categoria) {
     updateFilterButtons(categoria);
 
     // Realizar petición AJAX
-    const url = categoria ? 
-        `${window.location.pathname}?categoria=${encodeURIComponent(categoria)}` : 
+    const url = categoria ?
+        `${window.location.pathname}?categoria=${encodeURIComponent(categoria)}` :
         window.location.pathname;
 
     fetch(url, {
@@ -966,37 +966,37 @@ function filterByCategory(categoria) {
             'Accept': 'text/html'
         }
     })
-    .then(response => response.text())
-    .then(html => {
-        // Crear un elemento temporal para parsear el HTML
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = html;
-        
-        // Extraer el grid de artículos
-        const newGrid = tempDiv.querySelector('#articlesGrid');
-        if (newGrid && articlesGrid) {
-            articlesGrid.innerHTML = newGrid.innerHTML;
-        }
-        
-        // Actualizar contadores
-        updateCounters(tempDiv);
-        
-        // Actualizar paginación si existe
-        const paginationContainer = document.querySelector('.mt-12.flex.justify-center');
-        const newPagination = tempDiv.querySelector('.mt-12.flex.justify-center');
-        if (paginationContainer && newPagination) {
-            paginationContainer.innerHTML = newPagination.innerHTML;
-        } else if (paginationContainer && !newPagination) {
-            paginationContainer.style.display = 'none';
-        }
-    })
-    .catch(error => {
-        console.error('Error al filtrar artículos:', error);
-        showNotification('Error al cargar los artículos', 'error');
-        
-        // Restaurar contenido original en caso de error
-        if (articlesGrid) {
-            articlesGrid.innerHTML = `
+        .then(response => response.text())
+        .then(html => {
+            // Crear un elemento temporal para parsear el HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+
+            // Extraer el grid de artículos
+            const newGrid = tempDiv.querySelector('#articlesGrid');
+            if (newGrid && articlesGrid) {
+                articlesGrid.innerHTML = newGrid.innerHTML;
+            }
+
+            // Actualizar contadores
+            updateCounters(tempDiv);
+
+            // Actualizar paginación si existe
+            const paginationContainer = document.querySelector('.mt-12.flex.justify-center');
+            const newPagination = tempDiv.querySelector('.mt-12.flex.justify-center');
+            if (paginationContainer && newPagination) {
+                paginationContainer.innerHTML = newPagination.innerHTML;
+            } else if (paginationContainer && !newPagination) {
+                paginationContainer.style.display = 'none';
+            }
+        })
+        .catch(error => {
+            console.error('Error al filtrar artículos:', error);
+            showNotification('Error al cargar los artículos', 'error');
+
+            // Restaurar contenido original en caso de error
+            if (articlesGrid) {
+                articlesGrid.innerHTML = `
                 <div class="col-span-full">
                     <div class="text-center py-20">
                         <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 rounded-3xl mb-6">
@@ -1007,18 +1007,18 @@ function filterByCategory(categoria) {
                     </div>
                 </div>
             `;
-        }
-    });
+            }
+        });
 }
 
 // Función para actualizar el estado de los botones de filtro
 function updateFilterButtons(selectedCategoria) {
     const filterButtons = document.querySelectorAll('[onclick^="filterByCategory"]');
-    
+
     filterButtons.forEach(button => {
         const onclick = button.getAttribute('onclick');
         const categoria = onclick.match(/filterByCategory\('([^']*)'\)/)?.[1] || '';
-        
+
         if (categoria === selectedCategoria) {
             // Botón activo
             button.className = button.className.replace(
@@ -1045,7 +1045,7 @@ function updateCounters(tempDiv) {
             currentTotal.textContent = totalCount.textContent;
         }
     }
-    
+
     // Actualizar contador de artículos publicados
     const publishedCount = tempDiv.querySelector('[class*="visibility"]')?.nextElementSibling;
     if (publishedCount) {
@@ -1064,7 +1064,7 @@ function updateArticleCountersAfterCreate() {
         const currentCount = parseInt(totalCountElement.textContent) || 0;
         totalCountElement.textContent = currentCount + 1;
     }
-    
+
     // Incrementar contador de artículos publicados si el artículo creado está publicado
     const publishedCountElement = document.querySelector('[class*="visibility"]')?.nextElementSibling;
     if (publishedCountElement) {
@@ -1074,31 +1074,31 @@ function updateArticleCountersAfterCreate() {
 }
 
 // Inicializar cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('DOM cargado, inicializando sistema de artículos KIBI...');
-    
+
     // Verificar que SummernoteManager esté disponible
     if (window.SummernoteManager) {
         console.log('✅ SummernoteManager disponible para artículos KIBI');
     } else {
         console.warn('⚠️ SummernoteManager no está disponible - los editores pueden no funcionar');
     }
-    
+
     // Inicializar selectores de categorías múltiples después de un pequeño delay
     setTimeout(() => {
         initializeCategorySelectors();
     }, 100);
-    
+
     // Agregar función de emergencia para cerrar modales bloqueados
-    window.closeBlockedModals = function() {
+    window.closeBlockedModals = function () {
         if (window.closeSummernoteModals) {
             window.closeSummernoteModals();
         }
         console.log('Modales bloqueados cerrados');
     };
-    
+
     // Agregar atajo de teclado para cerrar modales (Ctrl+Shift+M)
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         if (e.ctrlKey && e.shiftKey && e.key === 'M') {
             window.closeBlockedModals();
         }
@@ -1118,11 +1118,11 @@ function initializeCategoryChips(prefix) {
     const chips = document.querySelectorAll(`.category-chip[data-category]`);
     const selectedContainer = document.getElementById(`${prefix}_selected_categories`);
     const selectedTags = document.getElementById(`${prefix}_selected_tags`);
-    
+
     if (!chips.length || !selectedContainer || !selectedTags) return;
-    
+
     let selectedCategories = [];
-    
+
     // Mapeo de colores para los tags
     const colorMap = {
         'Desarrollo Web': 'blue',
@@ -1138,7 +1138,7 @@ function initializeCategoryChips(prefix) {
         'Gaming': 'lime',
         'Redes': 'amber'
     };
-    
+
     const iconMap = {
         'Desarrollo Web': 'web',
         'Inteligencia Artificial': 'psychology',
@@ -1153,7 +1153,7 @@ function initializeCategoryChips(prefix) {
         'Gaming': 'sports_esports',
         'Redes': 'router'
     };
-    
+
     // Función para actualizar la visualización
     function updateDisplay() {
         // Actualizar chips
@@ -1161,13 +1161,13 @@ function initializeCategoryChips(prefix) {
             const category = chip.dataset.category;
             const checkbox = chip.querySelector('input[type="checkbox"]');
             const label = chip.querySelector('label');
-            
+
             if (selectedCategories.includes(category)) {
                 // Categoría seleccionada
                 checkbox.checked = true;
                 label.classList.add('border-kibi-secondary', 'bg-kibi-secondary/10', 'shadow-lg', 'scale-105');
                 label.classList.remove('border-gray-200', 'bg-white/80');
-                
+
                 // Mostrar indicador de selección
                 const indicator = label.querySelector('.absolute.top-2.right-2');
                 if (indicator) {
@@ -1179,7 +1179,7 @@ function initializeCategoryChips(prefix) {
                 checkbox.checked = false;
                 label.classList.remove('border-kibi-secondary', 'bg-kibi-secondary/10', 'shadow-lg', 'scale-105');
                 label.classList.add('border-gray-200', 'bg-white/80');
-                
+
                 // Ocultar indicador de selección
                 const indicator = label.querySelector('.absolute.top-2.right-2');
                 if (indicator) {
@@ -1188,14 +1188,14 @@ function initializeCategoryChips(prefix) {
                 }
             }
         });
-        
+
         // Actualizar sección de seleccionadas
         if (selectedCategories.length > 0) {
             selectedContainer.classList.remove('hidden');
-            
+
             // Eliminar duplicados antes de mostrar
             const uniqueCategories = [...new Set(selectedCategories)];
-            
+
             selectedTags.innerHTML = uniqueCategories.map(category => `
                 <div class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-semibold bg-${colorMap[category]}-100 text-${colorMap[category]}-800 border border-${colorMap[category]}-200 shadow-sm">
                     <span class="material-icons text-xs mr-1">${iconMap[category]}</span>
@@ -1210,17 +1210,17 @@ function initializeCategoryChips(prefix) {
             selectedContainer.classList.add('hidden');
         }
     }
-    
+
     // Event listeners para los chips
     chips.forEach(chip => {
         const checkbox = chip.querySelector('input[type="checkbox"]');
         const label = chip.querySelector('label');
-        
+
         // Click en el chip
-        label.addEventListener('click', function(e) {
+        label.addEventListener('click', function (e) {
             e.preventDefault();
             const category = chip.dataset.category;
-            
+
             if (selectedCategories.includes(category)) {
                 // Deseleccionar
                 selectedCategories = selectedCategories.filter(cat => cat !== category);
@@ -1230,40 +1230,40 @@ function initializeCategoryChips(prefix) {
                     selectedCategories.push(category);
                 }
             }
-            
+
             // Eliminar duplicados antes de actualizar
             selectedCategories = [...new Set(selectedCategories)];
             updateDisplay();
         });
-        
+
         // Hover effects
-        label.addEventListener('mouseenter', function() {
+        label.addEventListener('mouseenter', function () {
             if (!selectedCategories.includes(chip.dataset.category)) {
                 const color = chip.dataset.category;
                 // Aplicar efectos hover dinámicos
             }
         });
     });
-    
+
     // Función global para remover categoría
-    window[`removeCategoryChip_${prefix}`] = function(category) {
+    window[`removeCategoryChip_${prefix}`] = function (category) {
         selectedCategories = selectedCategories.filter(cat => cat !== category);
         // Eliminar duplicados después de remover
         selectedCategories = [...new Set(selectedCategories)];
         updateDisplay();
     };
-    
+
     // Función global para obtener categorías seleccionadas
-    window[`getSelectedCategories_${prefix}`] = function() {
+    window[`getSelectedCategories_${prefix}`] = function () {
         return selectedCategories;
     };
-    
+
     // Función global para establecer categorías seleccionadas
-    window[`setSelectedCategories_${prefix}`] = function(categories) {
+    window[`setSelectedCategories_${prefix}`] = function (categories) {
         selectedCategories = categories || [];
         updateDisplay();
     };
-    
+
     // Inicializar visualización
     updateDisplay();
 }
@@ -1280,12 +1280,12 @@ function initializeCategorySelector(prefix) {
     const arrow = document.getElementById(`${prefix}_categoria_arrow`);
     const tagsContainer = document.getElementById(`${prefix}_categoria_tags_inline`);
     const checkboxesContainer = document.getElementById(`${prefix}_categoria_checkboxes`);
-    
+
     if (!dropdown || !options || !placeholder || !arrow || !tagsContainer) return;
-    
+
     let isOpen = false;
     let selectedCategories = [];
-    
+
     // Categorías disponibles
     const categoriasDisponibles = [
         { value: 'Desarrollo Web', icon: 'web', color: 'blue' },
@@ -1301,11 +1301,11 @@ function initializeCategorySelector(prefix) {
         { value: 'Gaming', icon: 'sports_esports', color: 'lime' },
         { value: 'Redes', icon: 'router', color: 'amber' }
     ];
-    
+
     // Función para crear los checkboxes dinámicamente (solo si no existen)
     function createCheckboxes() {
         if (!checkboxesContainer) return;
-        
+
         // Solo crear checkboxes si el contenedor está vacío
         if (checkboxesContainer.children.length === 0) {
             checkboxesContainer.innerHTML = categoriasDisponibles.map(categoria => `
@@ -1317,16 +1317,16 @@ function initializeCategorySelector(prefix) {
                 </label>
             `).join('');
         }
-        
+
         // Re-attach event listeners to the checkboxes
         attachCheckboxListeners();
     }
-    
+
     // Función para adjuntar listeners a los checkboxes
     function attachCheckboxListeners() {
         const checkboxes = checkboxesContainer ? checkboxesContainer.querySelectorAll('input[type="checkbox"]') : [];
         checkboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', function() {
+            checkbox.addEventListener('change', function () {
                 const value = this.value;
                 if (this.checked) {
                     // Solo agregar si no está ya en la lista
@@ -1341,20 +1341,20 @@ function initializeCategorySelector(prefix) {
             });
         });
     }
-    
+
     // Crear los checkboxes inicialmente (solo si no existen)
     createCheckboxes();
-    
+
     // Siempre adjuntar listeners a los checkboxes existentes
     attachCheckboxListeners();
-    
+
     // Para el modal de editar, asegurar que se adjunten los listeners cuando se abra el modal
     if (prefix === 'edit') {
         // Adjuntar listeners cuando se abra el modal de editar
         const editModal = document.getElementById('editModal');
         if (editModal) {
-            const observer = new MutationObserver(function(mutations) {
-                mutations.forEach(function(mutation) {
+            const observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
                     if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                         const target = mutation.target;
                         if (!target.classList.contains('hidden')) {
@@ -1369,14 +1369,14 @@ function initializeCategorySelector(prefix) {
             observer.observe(editModal, { attributes: true });
         }
     }
-    
+
     // Función para actualizar el placeholder y tags
     function updateDisplay() {
         // Limpiar completamente el contenedor de tags primero
         if (tagsContainer) {
             tagsContainer.innerHTML = '';
         }
-        
+
         if (selectedCategories.length === 0) {
             if (placeholder) {
                 placeholder.textContent = 'Selecciona las categorías';
@@ -1387,10 +1387,10 @@ function initializeCategorySelector(prefix) {
                 placeholder.textContent = '';
                 placeholder.className = 'text-gray-700 dark:text-gray-300 font-medium';
             }
-            
+
             // Crear tags únicos (sin duplicación)
             const uniqueCategories = [...new Set(selectedCategories)];
-            
+
             // Actualizar tags solo con categorías únicas
             if (tagsContainer) {
                 tagsContainer.innerHTML = uniqueCategories.map(category => {
@@ -1430,7 +1430,7 @@ function initializeCategorySelector(prefix) {
                         'Microservicios': 'indigo',
                         'API Development': 'orange'
                     };
-                    
+
                     return `
                         <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-${colorMap[category]}-100 text-${colorMap[category]}-800 dark:bg-${colorMap[category]}-900/30 dark:text-${colorMap[category]}-300 border border-${colorMap[category]}-200 dark:border-${colorMap[category]}-700">
                             <span class="material-icons text-xs mr-1">${iconMap[category]}</span>
@@ -1444,7 +1444,7 @@ function initializeCategorySelector(prefix) {
             }
         }
     }
-    
+
     // Función para abrir/cerrar el dropdown
     function toggleDropdown() {
         isOpen = !isOpen;
@@ -1458,21 +1458,21 @@ function initializeCategorySelector(prefix) {
             dropdown.classList.remove('ring-2', 'ring-cyan-500', 'border-cyan-500');
         }
     }
-    
+
     // Event listeners
     dropdown.addEventListener('click', toggleDropdown);
-    
+
     // Cerrar dropdown al hacer click fuera
-    document.addEventListener('click', function(event) {
+    document.addEventListener('click', function (event) {
         if (!dropdown.contains(event.target) && !options.contains(event.target)) {
             if (isOpen) {
                 toggleDropdown();
             }
         }
     });
-    
+
     // Función para remover una categoría (llamada desde los tags)
-    window[`removeCategory_${prefix}`] = function(category) {
+    window[`removeCategory_${prefix}`] = function (category) {
         const checkbox = checkboxesContainer ? checkboxesContainer.querySelector(`input[value="${category}"]`) : null;
         if (checkbox) {
             checkbox.checked = false;
@@ -1480,32 +1480,32 @@ function initializeCategorySelector(prefix) {
             updateDisplay();
         }
     };
-    
+
     // Función para obtener las categorías seleccionadas
-    window[`getSelectedCategories_${prefix}`] = function() {
+    window[`getSelectedCategories_${prefix}`] = function () {
         // Primero intentar obtener de la variable selectedCategories
         if (selectedCategories.length > 0) {
             return [...selectedCategories]; // Retornar una copia para evitar mutaciones
         }
-        
+
         // Si no hay categorías en la variable, intentar obtener de los checkboxes marcados
         const checkboxes = checkboxesContainer ? checkboxesContainer.querySelectorAll('input[type="checkbox"]:checked') : [];
         if (checkboxes.length > 0) {
             return Array.from(checkboxes).map(cb => cb.value);
         }
-        
+
         return [];
     };
-    
+
     // Función para establecer categorías seleccionadas (para editar)
-    window[`setSelectedCategories_${prefix}`] = function(categories) {
+    window[`setSelectedCategories_${prefix}`] = function (categories) {
         // Limpiar completamente el estado
         selectedCategories = [];
-        
+
         // Establecer nuevas categorías (sin duplicados)
         const newCategories = Array.isArray(categories) ? categories : [categories].filter(Boolean);
         selectedCategories = [...new Set(newCategories)]; // Eliminar duplicados
-        
+
         // Actualizar visualización
         updateDisplay();
     };

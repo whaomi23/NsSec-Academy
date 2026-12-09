@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sobre Nosotros - SoftLinkIA')
+@section('title', 'Sobre Nosotros - Nssec')
 
 @section('content')
 <div class="overflow-x-hidden">
@@ -896,7 +896,7 @@
                 <!-- Contenido de texto (lado izquierdo) -->
                 <div class="w-full lg:w-1/3" data-aos="fade-right">
                     <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 leading-tight">
-                        ¿Por qué SoftLinkIA es el mejor socio de desarrollo?
+                        ¿Por qué Nssec es el mejor socio de desarrollo?
                 </h2>
                     <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
                         Ofrecemos los mejores <strong>servicios de desarrollo de software de IA</strong>, respaldados por certificaciones líderes en la industria. Nuestros ingenieros expertos en Latinoamérica combinan profundos conocimientos técnicos con habilidades interpersonales para crear soluciones escalables que alcancen los objetivos de su negocio.
