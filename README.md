@@ -1,338 +1,157 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/SoftlinkIA-Plataforma%20Web-0ea5e9?style=flat-square" alt="SoftlinkIA" />
-</p>
+🚀 FerTech - Soluciones Tecnológicas
+Sitio web corporativo para FerTech, una empresa líder en soluciones tecnológicas innovadoras con más de 30 años de experiencia en desarrollo frontend y optimización multiplataforma.
 
-<h1 align="center">SoftlinkIA</h1>
+🎨 Diseño y Estilo Visual
+El sitio adopta un tema oscuro tecnológico inspirado en referentes modernos como ClickIT Tech, con los siguientes elementos visuales:
 
-<p align="center">
-  Plataforma web para <strong>Softlinkia, S.A. de C.V.</strong><br/>
-  Gestión centralizada de cursos, artículos, certificados, pagos y CRM (KIBI).
-</p>
+Paleta de colores
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white" />
-  <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-DB-4479A1?logo=mysql&logoColor=white" />
-</p>
+Azules y cianes tecnológicos (#0ea5e9, #3b82f6, #6366f1)
 
----
+Fondos con gradientes oscuros (slate-900, slate-950)
 
-## Índice
+Acentos en cyan-400 y blue-500 para elementos interactivos
 
-1. [Descripción](#descripción)
-2. [Módulos del sistema](#módulos-del-sistema)
-3. [Estructura del proyecto](#estructura-del-proyecto)
-4. [Mapa de archivos por módulo](#mapa-de-archivos-por-módulo)
-5. [Roles de usuario](#roles-de-usuario)
-6. [Stack tecnológico](#stack-tecnológico)
-7. [Instalación](#instalación)
-8. [Documentación técnica](#documentación-técnica)
+Efectos y estilos
 
----
+Glass morphism
 
-## Descripción
+Gradientes tecnológicos
 
-SoftlinkIA es una **Solución Web Interactiva e Innovadora** desarrollada como proyecto de estancia profesional para centralizar los contenidos digitales de Softlinkia.
+Animaciones suaves y transiciones
 
-| Problema que resuelve | Solución |
-|-----------------------|----------|
-| Información dispersa en múltiples herramientas | Un solo panel de administración |
-| Gestión manual de cursos y artículos | LMS con estructura Curso → Nivel → Subnivel |
-| Sin seguimiento de usuarios y ventas | Dashboard, CRM KIBI y pagos en línea |
-| Procesos de certificación manuales | Certificados PDF con verificación por código |
+📄 Estructura del Sitio
+✅ Páginas principales
+app.blade.php – Layout base con navegación y footer
 
----
+home.blade.php – Página de inicio con hero, servicios y CTA
 
-## Módulos del sistema
+sobre-nosotros.blade.php – Historia, equipo y certificaciones
 
-El proyecto se divide en **7 módulos** independientes pero integrados:
+contacto.blade.php – Formulario, información y mapa de Google Maps
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        SOFTLINKIA                               │
-├─────────────┬─────────────┬──────────────┬──────────────────────┤
-│   PÚBLICO   │     LMS     │     CMS      │        KIBI          │
-│  (pages/)   │  (cursos/)  │ (artículos/) │   (kibi/ + KIBI/)    │
-├─────────────┴─────────────┴──────────────┴──────────────────────┤
-│              AUTH · ROLES · PAGOS · EMAILS · CERTIFICADOS       │
-└─────────────────────────────────────────────────────────────────┘
-```
+✅ Páginas de servicios
+consultoria-ti.blade.php – Consultoría tecnológica
 
-<table>
-  <tr>
-    <th width="18%">Módulo</th>
-    <th width="35%">Responsabilidad</th>
-    <th width="47%">Ubicación principal</th>
-  </tr>
-  <tr>
-    <td><strong>1. Portal público</strong></td>
-    <td>Sitio corporativo, servicios, soluciones, contacto y legales</td>
-    <td><code>resources/views/pages/</code></td>
-  </tr>
-  <tr>
-    <td><strong>2. LMS</strong></td>
-    <td>Cursos, lecciones, videos, cuestionarios, progreso y certificados</td>
-    <td><code>CursoController</code> · <code>creadores/cursos/</code> · <code>usuario-estudiante/</code></td>
-  </tr>
-  <tr>
-    <td><strong>3. CMS</strong></td>
-    <td>Artículos, casos de éxito y redes sociales</td>
-    <td><code>ArticuloController</code> · <code>admin/articulos/</code> · <code>admin/casos-exito/</code></td>
-  </tr>
-  <tr>
-    <td><strong>4. KIBI</strong></td>
-    <td>CRM, contactos, WhatsApp, emails y artículos de marketing</td>
-    <td><code>Kibi*Controller</code> · <code>resources/views/KIBI/</code></td>
-  </tr>
-  <tr>
-    <td><strong>5. Auth</strong></td>
-    <td>Login, registro, Google OAuth, verificación de email y roles</td>
-    <td><code>UserController</code> · <code>GoogleAuthController</code> · <code>pages/auth/</code></td>
-  </tr>
-  <tr>
-    <td><strong>6. Pagos</strong></td>
-    <td>Carrito, Stripe, PayPal e inscripción automática</td>
-    <td><code>CarritoController</code> · <code>PaymentController</code> · <code>carrito/</code></td>
-  </tr>
-  <tr>
-    <td><strong>7. Admin</strong></td>
-    <td>Dashboard, usuarios, aprobaciones y gestión global</td>
-    <td><code>DashboardController</code> · <code>usuarios/</code> · <code>admin/</code></td>
-  </tr>
-</table>
+ciberseguridad.blade.php – Soluciones de seguridad informática
 
----
+✅ Páginas de soluciones
+kibi.blade.php – Plataforma de Business Intelligence
 
-## Estructura del proyecto
+🔄 Páginas pendientes
+Auditorías
 
-```
-SoftlinkIA/
-│
-├── 📁 app/                              # Lógica de la aplicación
-│   ├── Console/Commands/                # Comandos Artisan (admin, tests, limpieza)
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── Api/                     # Endpoints AJAX (comentarios, progreso, cuestionarios)
-│   │   │   ├── Auth/                    # Autenticación Google
-│   │   │   ├── CursoController.php      # Gestión de cursos
-│   │   │   ├── CreadorController.php    # Panel del creador
-│   │   │   ├── ArticuloController.php   # Artículos
-│   │   │   ├── Kibi*.php                # Módulo KIBI (6 controladores)
-│   │   │   ├── PaymentController.php    # Pagos Stripe
-│   │   │   └── ...                      # 34 controladores en total
-│   │   └── Middleware/                  # Roles, acceso a cursos, CSRF, archivos
-│   ├── Models/                          # 21 modelos Eloquent
-│   ├── Mail/                            # Emails transaccionales
-│   └── Helpers/                         # Validación de archivos (magic bytes)
-│
-├── 📁 resources/views/                  # Vistas Blade (195+ archivos)
-│   ├── layouts/                         # app.blade.php, error.blade.php
-│   ├── pages/                           # Portal público
-│   │   ├── home.blade.php
-│   │   ├── contacto.blade.php
-│   │   ├── servicios/                   # consultoria-ti, ciberseguridad, auditorias...
-│   │   ├── soluciones/                  # kibi, track-safe
-│   │   ├── auth/                        # login, register, reset-password
-│   │   └── policies/                    # privacidad, terminos, cookies
-│   ├── admin/                           # Panel administrativo
-│   │   ├── articulos/
-│   │   ├── casos-exito/
-│   │   └── cursos/
-│   ├── creadores/                       # Panel del creador de contenido
-│   │   ├── cursos/
-│   │   └── articulos/
-│   ├── usuario-estudiante/              # Vista del alumno
-│   │   ├── cursos/
-│   │   ├── articulos/
-│   │   └── casos-exito/
-│   ├── KIBI/                            # Módulo Business Intelligence
-│   │   ├── auth/
-│   │   ├── home/
-│   │   ├── admin/                       # contactos, usuarios, artículos
-│   │   └── profile/
-│   ├── kibi/                            # Landing pública KIBI
-│   ├── emails/                          # Plantillas de correo
-│   ├── certificates/                    # Certificados PDF
-│   ├── carrito/                         # Carrito de compras
-│   ├── usuarios/                        # Gestión de usuarios
-│   └── errors/                          # 403, 404, 500
-│
-├── 📁 database/
-│   ├── migrations/                      # 54+ migraciones
-│   ├── seeders/
-│   └── factories/
-│
-├── 📁 routes/
-│   └── web.php                          # 580+ rutas
-│
-├── 📁 config/                           # app, auth, mail, services, contact...
-├── 📁 public/                           # Assets públicos
-├── 📁 storage/                          # Archivos subidos y logs
-│
-├── 📁 Softlinkia-crm-gratis/            # Submódulo CRM
-│
-└── 📄 Documentación (*.md en raíz)
-    ├── README.md
-    ├── RESUMEN_PROYECTO.md
-    ├── STRIPE_SETUP.md
-    └── ...
-```
+Soluciones SaaS
 
-<details>
-<summary><strong>Ver modelos de base de datos (21)</strong></summary>
+Reingeniería
 
-<br/>
+Soluciones a medida
 
-| Modelo | Tabla / Entidad |
-|--------|-----------------|
-| `User` | Usuarios del sistema |
-| `TipoUsuario` · `FuncionUsuario` | Roles y permisos |
-| `Curso` · `Nivel` · `Subnivel` | Estructura de cursos |
-| `Inscripcion` · `ProgresoLeccion` | Matrícula y avance |
-| `PreguntaCuestionario` · `RespuestaCuestionarioUsuario` | Evaluaciones |
-| `ComentarioCurso` | Comentarios en cursos |
-| `Articulo` · `Categoria` | Artículos y categorías |
-| `CasoExito` | Casos de éxito |
-| `Certificado` | Certificados digitales |
-| `CartItem` | Carrito de compras |
-| `KibiContact` | Contactos CRM |
-| `RedesSociales` | Enlaces a redes |
-| `EmailVerification` | Tokens de verificación |
+Track Safe
 
-</details>
+🗺️ Configuración de Google Maps
+Opción 1: Mapa embebido (actual)
+No requiere API key. Ideal para una implementación rápida y básica.
 
----
+Opción 2: API de Google Maps (recomendado)
+Para una experiencia más interactiva:
 
-## Mapa de archivos por módulo
+Obtén una API Key desde Google Cloud Console
 
-### Portal público → `resources/views/pages/`
+Habilita la Maps JavaScript API
 
-| Página | Archivo |
-|--------|---------|
-| Inicio | `home.blade.php` |
-| Sobre nosotros | `sobre-nosotros.blade.php` |
-| Contacto | `contacto.blade.php` |
-| Consultoría TI | `servicios/consultoria-ti.blade.php` |
-| Ciberseguridad | `servicios/ciberseguridad.blade.php` |
-| Auditorías | `servicios/auditorias.blade.php` |
-| Soluciones SaaS | `servicios/soluciones-saas.blade.php` |
-| Reingeniería | `servicios/reingenieria.blade.php` |
-| Soluciones a medida | `servicios/soluciones-medida.blade.php` |
-| KIBI (landing) | `soluciones/kibi.blade.php` |
-| Track Safe | `soluciones/track-safe.blade.php` |
+Agrega la clave en resources/views/pages/contacto.blade.php:
 
-### LMS → controladores + vistas
+javascript
+const API_KEY = 'TU_API_KEY_AQUI';
+Ubicación configurada:
+📍 02 de Marzo #807, colonia centro, Texcoco, Estado de México, C.P. 56100
+📌 Coordenadas: 19.5119, -98.8829
 
-| Función | Controlador | Vista |
-|---------|-------------|-------|
-| CRUD cursos (admin) | `CursoController` | `admin/cursos/` |
-| Panel creador | `CreadorController` | `creadores/cursos/` |
-| Vista estudiante | `UsuarioCursoController` | `usuario-estudiante/cursos/` |
-| Subida de videos | `ChunkUploadController` | — |
-| Certificados | `CertificadoController` | `certificates/` |
-| API progreso | `Api/ProgresoLeccionController` | — |
-| API cuestionarios | `Api/CuestionarioController` | — |
+✨ Características del Tema
+Efectos visuales
+Glass morphism (transparencia + desenfoque)
 
-### KIBI → controladores dedicados
+Gradientes dinámicos (azules y cianes)
 
-| Controlador | Función |
-|-------------|---------|
-| `KibiAuthController` | Login y registro KIBI |
-| `KibiContactController` | Formulario público de contacto |
-| `KibiContactManagementController` | CRM y seguimiento |
-| `KibiEmailController` | Envío de correos |
-| `KibiWhatsAppController` | Mensajes WhatsApp |
-| `KibiUserManagementController` | Usuarios y roles marketing |
-| `MarketingController` | Artículos KIBI |
+Animaciones AOS al hacer scroll
 
-### Pagos
+Hover effects suaves en elementos interactivos
 
-| Controlador | Integración |
-|-------------|-------------|
-| `CarritoController` | Carrito de compras |
-| `PaymentController` | Stripe Payment Links |
-| `StripeWebhookController` | Confirmación de pagos |
-| `PayPalController` | PayPal (opcional) |
+Componentes principales
+Navegación con dropdown tipo glass
 
----
+Cards con bordes sutiles y transparencia
 
-## Roles de usuario
+Botones con gradientes tecnológicos
 
-```
-                    ┌──────────────┐
-                    │ Administrador│
-                    └──────┬───────┘
-           ┌───────────────┼───────────────┐
-           ▼               ▼               ▼
-    ┌────────────┐  ┌────────────┐  ┌────────────┐
-    │  Creador   │  │ Estudiante │  │ Marketing  │
-    └────────────┘  └────────────┘  └────────────┘
-```
+Iconos de Material Design Icons con colores temáticos
 
-| Rol | Acceso |
-|-----|--------|
-| **Administrador** | Todo el sistema · aprobación de cursos · gestión de usuarios |
-| **Creador** | Sus cursos, artículos y casos de éxito |
-| **Estudiante** | Catálogo · compras · progreso · certificados |
-| **Marketing** | Módulo KIBI · contactos · artículos |
-| **Empleado** | Permisos operativos limitados |
+Responsive Design
+Enfoque Mobile First
 
----
+Breakpoints: sm, md, lg, xl
 
-## Stack tecnológico
+Sistema de grid flexible y adaptable
 
-<table>
-  <tr><th>Capa</th><th>Tecnologías</th></tr>
-  <tr><td>Backend</td><td>Laravel 12 · PHP 8.2 · Eloquent · MySQL</td></tr>
-  <tr><td>Frontend</td><td>Blade · Tailwind CSS 4 · Vite 7 · Summernote · AOS</td></tr>
-  <tr><td>Pagos</td><td>Stripe · PayPal</td></tr>
-  <tr><td>Auth</td><td>Laravel Socialite (Google OAuth) · verificación email</td></tr>
-  <tr><td>Archivos</td><td>Chunk Upload (videos 10 GB) · DomPDF / FPDF (certificados)</td></tr>
-  <tr><td>Comunicación</td><td>SMTP · WhatsApp Business API · Newsletter</td></tr>
-  <tr><td>Seguridad</td><td>CSRF · Bcrypt · Rate limiting · FileMagicValidator · Middleware roles</td></tr>
-</table>
+🛠️ Tecnologías utilizadas
+Tecnología	Propósito
+Laravel	Backend y lógica del sitio
+Blade	Motor de plantillas de Laravel
+Tailwind CSS	Estilos utility-first
+Material Icons	Iconografía consistente
+AOS	Animaciones al hacer scroll
+Google Maps API	Mapas y ubicación interactiva
+📱 Redes Sociales
+Facebook: FerTech en Facebook
 
----
+Twitter, LinkedIn, Instagram, YouTube: (en desarrollo)
 
-## Instalación
+📞 Información de Contacto
+Dirección: 02 de Marzo #807, colonia centro, Texcoco, Estado de México, C.P. 56100
 
-**Requisitos:** PHP 8.2+ · Composer · Node.js 18+ · MySQL 8+
+Teléfonos: +52 55 1234 5678 / +52 55 1234 5679
 
-```bash
-git clone https://github.com/whaomi23/SoftlinkIA.git
-cd SoftlinkIA
-composer install && npm install
-cp .env.example .env && php artisan key:generate
+Email: info@fertech.com / soporte@fertech.com
+
+Horarios:
+
+Lunes a Viernes: 9:00 AM – 6:00 PM
+
+Sábados: 9:00 AM – 2:00 PM
+
+🔧 Instalación y Configuración
+Sigue estos pasos para levantar el proyecto localmente:
+
+bash
+git clone [URL_DEL_REPOSITORIO]
+cd pagina-web-fer
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 php artisan migrate
-npm run dev          # Terminal 1
-php artisan serve    # Terminal 2 → http://localhost:8000
-```
+npm run dev
+php artisan serve
+📝 Notas de Desarrollo
+El tema oscuro se aplica de forma consistente en todas las páginas.
 
-Configura en `.env` la base de datos, Google OAuth, Stripe y correo SMTP.  
-Guías detalladas en [`STRIPE_SETUP.md`](STRIPE_SETUP.md) y [`PAYPAL_SETUP.md`](PAYPAL_SETUP.md).
+Los colores siguen fielmente la paleta tecnológica definida.
 
----
+Todos los elementos interactivos incluyen efectos hover.
 
-## Documentación técnica
+El diseño es completamente responsive.
 
-| Archivo | Contenido |
-|---------|-----------|
-| [`RESUMEN_PROYECTO.md`](RESUMEN_PROYECTO.md) | Funcionalidades completas por módulo |
-| [`SECCIONES_PROYECTO_SOFTLINKIA.md`](SECCIONES_PROYECTO_SOFTLINKIA.md) | Documento académico del proyecto |
-| [`EXPLICACION_CREATE_CURSO.md`](EXPLICACION_CREATE_CURSO.md) | Cómo funciona la creación de cursos |
-| [`LISTA_METODOS_KIBI.md`](LISTA_METODOS_KIBI.md) | Referencia de métodos KIBI |
-| [`KIBI_ARTICULOS_CRUD.md`](KIBI_ARTICULOS_CRUD.md) | CRUD de artículos KIBI |
-| [`STRIPE_SETUP.md`](STRIPE_SETUP.md) | Configuración Stripe |
-| [`PAYPAL_SETUP.md`](PAYPAL_SETUP.md) | Configuración PayPal |
-| [`CONTACT_FORM_SETUP.md`](CONTACT_FORM_SETUP.md) | Formulario de contacto |
-| [`ERROR_HANDLING_SYSTEM.md`](ERROR_HANDLING_SYSTEM.md) | Manejo de errores |
-| [`HABILITAR_GD.md`](HABILITAR_GD.md) | Habilitar extensión GD en PHP |
+Las animaciones mejoran la experiencia sin resultar intrusivas.
 
----
+🎯 Próximos Pasos
+Completar páginas pendientes con el mismo tema oscuro
 
-<p align="center">
-  <strong>Softlinkia, S.A. de C.V.</strong><br/>
-  Texcoco, Estado de México · Universidad Politécnica de Tecámac<br/><br/>
-  <sub>SoftlinkIA — Gestión digital centralizada</sub>
-</p>
+Optimizar imágenes para mejorar rendimiento
+
+Implementar formularios funcionales con validación
+
+Agregar más animaciones y micro-interacciones
+
+Optimizar SEO con meta tags y datos estructurados
+
